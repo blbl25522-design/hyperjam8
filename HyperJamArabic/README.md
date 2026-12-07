@@ -1,0 +1,96 @@
+# Hyper Jam: 8 Players + Arabic
+
+Two separate, independent mods for **Hyper Jam** (Steam, PC):
+
+| Mod | What it does | Download |
+|---|---|---|
+| **HyperJam8** | 8 local players instead of 4 (controllers + keyboard), more loot and a bigger sudden-death ring when more than 4 play | `HyperJam8-v1.1.0.zip` (Releases) |
+| **HyperJamArabic** | Full Arabic translation: menus, modes, rules, perks, settings, headings | `HyperJamArabic-v1.0.0.zip` (Releases) |
+
+Install one or both, in any order. Each has its own `install.bat` / `uninstall.bat`.
+
+---
+
+## بالعربي
+
+مودان منفصلان للعبة **Hyper Jam**:
+
+- **HyperJam8**: يرفع عدد اللاعبين المحليين من 4 إلى 8 (أيادي تحكم + كيبورد). وكلما زاد عدد اللاعبين عن 4 تزيد الأسلحة، وتظهر علب الصحة أسرع، وتكبر دائرة الموت المفاجئ.
+- **HyperJamArabic**: تعريب كامل للقوائم والأنماط والقواعد والقدرات والإعدادات والعناوين.
+
+ثبّت أي واحد منهما أو الاثنين معًا، وبأي ترتيب. لكل مود ملف `install.bat` للتثبيت و`uninstall.bat` للحذف.
+
+### التثبيت
+1. أغلق اللعبة.
+2. فك ضغط الملف، ثم شغّل `install.bat`، فيجد المثبّت مجلد اللعبة في Steam تلقائيًا.
+3. شغّل اللعبة من Steam.
+
+إذا لم يجد المثبّت اللعبة، شغّله بهذا الأمر:
+`powershell -ExecutionPolicy Bypass -File install.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Hyper Jam"`
+
+### ملاحظات مهمة لمود 8 لاعبين
+- أغلق برامج تحويل الأيادي مثل PadSwitch وDS4Windows وreWASD أثناء اللعب، لأنها تنشئ يدًا وهمية مكررة فيتحكم كل لاعب بأكثر من شخصية.
+- أيادي Xbox وأيادي PlayStation تعمل مباشرة دون أي برنامج.
+- يمكن تغيير الإعدادات من ملف `HJ8.ini` بجانب `HyperJamSteam.exe`:
+
+  | الإعداد | الوظيفة |
+  |---|---|
+  | `MaxPlayers` | عدد اللاعبين |
+  | `VirtualPads` | التعامل مع الأيادي الوهمية |
+  | `ScaleLoot` | زيادة الأسلحة والصحة |
+  | `ScaleRing` | تكبير دائرة الموت المفاجئ |
+
+### كيف يزيد اللوت والمساحة مع عدد اللاعبين (أكثر من 4)
+- **الأسلحة**: منحنى سرعة ظهور الأسلحة يتمدد بنسبة عدد اللاعبين ÷ 4، فيبقى عدد أكبر من الأسلحة في الساحة.
+- **علب الصحة**: مدة ظهورها تقل بنسبة 4 ÷ عدد اللاعبين. مع 8 لاعبين تصبح 12.5–22.5 ثانية بدل 25–45.
+- **دائرة الموت المفاجئ**: نصف قطرها يكبر بنسبة √(عدد اللاعبين ÷ 4)، فيبقى لكل لاعب نفس المساحة التي كانت له في مباراة من 4 لاعبين.
+- **حجم الساحات**: لا يتغير، لأن خرائط اللعبة مجسمات ثابتة لا يمكن توسيعها، فتكبير الدائرة هو البديل.
+
+### التعريب لا يحتوي على ملفات من اللعبة
+المثبّت يبني ملف التعريب `HyperJam-WindowsNoEditor_AR_P.pak` على جهازك من ملفات لعبتك الأصلية، باستخدام الترجمة العربية وصور العناوين العربية والخط المرفقة مع المود. لا يُنشر أي ملف من ملفات اللعبة.
+
+---
+
+## English
+
+### Install
+1. Close the game.
+2. Unzip, then run `install.bat`. It finds the Steam game folder automatically.
+3. Start the game from Steam.
+
+`uninstall.bat` removes the mod. The two mods share UE4SS; it is removed only when neither mod is installed.
+
+### HyperJam8 notes
+- Close controller remappers (PadSwitch, DS4Windows, reWASD) while playing. Their virtual pad duplicates a real one, so one controller drives several players.
+- Xbox and PlayStation pads work natively.
+- `HJ8.ini` next to `HyperJamSteam.exe` has these settings:
+  - `MaxPlayers` (4–8)
+  - `VirtualPads=auto|on|off`
+  - `ScaleLoot=1|0`
+  - `ScaleRing=1|0`
+
+What scales when more than 4 play, with N = number of players:
+
+| What | How it scales | 8 players vs vanilla |
+|---|---|---|
+| Weapons | The spawn-delay curve (weapons already in play → delay) is stretched by N/4 | — |
+| Health packs | Spawner cooldowns × 4/N | 12.5–22.5 s instead of 25–45 s |
+| Sudden-death ring | Its radius follows `initialRadius / (1 + speed × t)`; `initialRadius` × √(N/4) keeps the same space per player | — |
+
+The arenas themselves are fixed 3D levels and are not resized.
+
+### HyperJamArabic notes
+- **No game files are distributed.** The installer builds `HyperJam-WindowsNoEditor_AR_P.pak` on your PC from your own game's English localization and heading textures. It replaces them with the Arabic translation (`data/ar.tsv`), our own Arabic heading pictures (`data/heads`) and Noto Sans Arabic (SIL OFL).
+- A small UE4SS Lua mod forces full text shaping and undoes the game's letter spacing, so Arabic letters join correctly.
+- Tested with the Steam version of Hyper Jam (UE 4.22, May 2024 pak).
+
+### Build from source
+- **Native part** (`xinput1_3.dll`): `src/native/build.sh` (zig cc).
+- **Lua mods**: `HyperJam8/Win64/ue4ss/Mods/HyperJam8/Scripts/main.lua` and `HyperJamArabic/Win64/ue4ss/Mods/HyperJamArabic/Scripts/main.lua`.
+- **Arabic pak builder**: `HyperJamArabic/builder/ArabicBuilder.cs`, compiled at install time by PowerShell's `Add-Type`. Its output is byte-identical to the Python reference tools in `src/tools`.
+
+### Credits
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (MIT) – Lua scripting for Unreal Engine games.
+- [Noto Sans Arabic](https://fonts.google.com/noto) (SIL Open Font License 1.1).
+- Built with the help of AI (Claude).
+- Hyper Jam is © Bit Dragon. This is an unofficial fan mod, not affiliated with the developers. You need your own copy of the game.

@@ -1,0 +1,807 @@
+# Hyper Jam Arabic translation: namespace<TAB>key<TAB>Arabic text (\n = new line)
+	8572305E4B1EA3E29BF85DBC065B4A47	*ضربة ليزر* وأنت ميت بـ {inputKey}
+	2BEE3B8B414772AFEB76E4BE987FE79A	*ارمِ* سلاحك بـ {inputKey}
+	7857ED2B416D873C462DF3B87C30BFF0	فنان ثلاثي الأبعاد
+	01456DED4CC5B7B0D04FF89B8004D954	فنان ثلاثي الأبعاد / تحريك
+	2D4B6D1F449B0941FA18D99A1FEB3560	ما عندي اليوم كله
+	F72F13064BF6E3CBC0D65CA9C7648B5E	كل اللاعبين
+	A925F42B4A3C6FC88E2BF89346FC35AD	هاوٍ
+	3C0514ED4B6215F61010E4B89C4B83A5	أي قتل
+	37CCC5E043018E6F9BD4FC81D4145658	قطبي
+	C6A550A9433BD43B36FF0CB6640D622E	مصمم الصوت
+	1E018BB34BE0287E280BC38D2F651B6E	عظام
+	E65566724438B3E50DAED284A1F26592	بووو
+	1465A8F64E20B90D04DCCF81DFCFA9D8	هات ما عندك
+	CF1CC82E40CC175784A6569690B40A89	العمل عمل
+	FD5D9D884944FDA9D312BFA997A31D4C	الهجمات المشحونة *تنطلق تلقائياً* بعد وقت قصير
+	3490F0C64A50C43F958BA397D031D9FB	كرزي
+	06116F5D4E41D34271AFA18515F431A3	كاميرا سينمائية
+	724EDEED40E2239A435E7D88E0253083	كلاسيكي
+	BC6528FB47375496874173B8C2AB02FA	تنظيف في الممر الثاني
+	827DECEB4FD21F6503FD2D8B2A8A5A93	عادي
+	316042244DF3F45A4644A9A2BB85A788	سايبورغ
+	5A1B3B42416D52B27C1C7C8B4D3C60A4	صحراوي
+	C16591894AE5552620F126BF732496B3	هل أنا فعلت هذا؟
+	DE02E7E249C608C9838E01B9037BF21D	ما كان لازم تنتهي هكذا
+	A2355C8946C1F7112A6ADEAF01E579D4	مُت بقى
+	62C554744C12028327230FA92998F30A	مقرف
+	F0DC0B584A3A9D9987B48EACBCECE97F	لا ترمش
+	4687480A4663DF5B8241568864E7B58A	لا تتعب نفسك
+	CB5DC2E54044E4F7E138F1B3C2E3C1AE	لا تضيّع وقتي
+	45FFE6844FBD0F4577C093B20821E334	خلصت بهالسرعة؟
+	C696753741D9A68A516BA8822DDFD224	عيني عليك
+	7BEF4D14495950B41207FEAF25F7C8A2	انزلقت أصابعي
+	50FC9EA24A852017810B8BAE551A611E	طعام للسمك
+	C3F1EE274C69D77F7383F8AAB8BF51E1	متابعة {PlayerName}
+	EE93BA7B4E97CCD5E3BA61A432CE69F8	صقيع
+	93BEEEB146F8CE74F1C37EA4AE9175C4	انتهت اللعبة
+	7306BE8A4B32314A387E56B490DF7DB8	اطلع برا
+	9B5CDE864B78693230D005BDF2EF55FA	بدأت أنعس
+	8115AB224AB7864513A9E79ABA3B1D90	ارحمني
+	E0AEC1BF4A8C6F4F79CE00A457271AB3	ذهبي
+	66EF8B4D4B3D4C4175003BA6E76D2428	سأوقفك هنا
+	1852F46743B383141FCEB5B432037613	عمل رائع
+	DD965BE64C85CFEE1850D6A3F465B284	أي والله
+	C0B625D143D1F1F50C87638B6FC75E48	جحيم
+	080356AE4571C178D5B52EA666EFC06A	همم
+	881D37954A34092E68524C9D4E316A60	تجمّد
+	E19C0BA547D9CD1F110862B064384EC8	سأسحقك
+	D123AE174537B5D78BC86DB11CDD1715	إذا أصررت
+	228DA47340F0263379E8849735AF52F2	رياضي
+	55DE40AA42DBF915530FF7993E4B1873	أدغال
+	2DEF7DA84EF5ABDECCB3E7AA04970170	لسا بدأنا
+	A575A17744D733CD58BFF490B92946DE	تحققت العدالة
+	255D652F2040A980230CA1964DB2AA79	ضربات الليزر
+	0414E5E54EB5588B42114B9F1CD50C77	آخر من يصمد
+	0711A826424BFF4811B366B26CEAA1A3	خزامى
+	CC3869F740B91AA01BE188A8839FC2F8	أسطوري
+	5347381140D6038638DF1B8CD028095F	يلا نرقص
+	E06391794358D80B7A2892ACDF52927D	مصمم المراحل
+	9C07AFAF4F6DDD5ABDEF9CB4972C18D2	ماهوجني
+	D94D5C5B41B481D0AC51FC8CCBD84D7E	مجنون
+	1EF1129A437C9277EF575D9607762628	بكل سرور
+	437709594A0BE7AF08B60DA1904EA1BD	كدت أحس فيها
+	6A5F59EB468C70588105BA88531ED210	نيون
+	78CC457A4EB42A7BE67D7F915703F974	أحسنت
+	E79B98CC4E066973BF19F9835298188B	صياد الليل
+	F855A24E4676E79946E1BB8FC6D71FF1	ما في خيار
+	E2B3F2064B8AFED60EC5E8B30794E5D6	بلا جنازة
+	DD9170E5491374CEEADF82B52032199F	ما في وقت
+	FF85E7034E6120A946457787EDE5E98C	كاميرا عادية
+	E632058D4DCF8091DCE477BCED39896D	مش كافي
+	2CA23EF4436305FF801E45B300994DE2	غير جاهز
+	1B5123B24498156562C86888D1EB754C	ما يستاهل
+	7690BF1C4AFB9E7725CB4DBCD5D32015	مش من مستواك
+	2411EAFA4D1F6CEAD47036917255AEA4	انتهى الإرسال
+	75C14D1D4A102F33307A328BAAAAE611	مثير للشفقة
+	3E88AF8D45B2DF2D17FCEEA79BF10F9E	دورية
+	3DBC2444462D2146735AF5B6FC0D06BE	القدرة *جاهزة* بعد {seconds}...
+	353C45F24D03446BE08BAB8AB56F85DB	في المزيد
+	67A7A10A48424363FC3EB0AF5888031A	إزاحة الموقع
+	F2E84CB64D565513A296848402D8C15F	نادر
+	0A1B1A8D4879C504F62F938226A037B3	جاهز لك
+	399836874A0B3F431F85F4AF903C7FAB	استبدال البوت
+	DAC713484CAC56D23C575FAA90C2BAE4	العودة للحياة ما دام زملاؤك أحياء
+	A041BB4B45A6F35659CE8A8C63FF679E	ارقد بسلام
+	A35F59974FD2015EA06C24ADD5CB65D9	ملكي
+	A8E695B8419D2820F631DB8D89403664	سلموني
+	F909157A48EEAD860323E8A86F0D11ED	تحية
+	01A445184D8568FF5ABA1AB6EF720705	طريقة احتساب النقاط
+	DB864DCC4951F4B4E00182BD0354A6EF	أشوفك
+	B26806874E4652D86BF9279D0EF304E2	شربات
+	BDE53E0647609BEC2EEAC3A6492C8357	الشريف
+	13007C404E42A55A9029AAAB756661E5	ثلج
+	281C96A744F3A75637DA20B1C39FC87A	ابقَ مكانك
+	723E491E4E39797976972DAC5ECB792E	شارع
+	B0828EBD436C853BA60187BAD62EF3E5	أنيق
+	F353D029413BBF40EE5BD2AAFE268214	اندفاع
+	184405BE441DFE8C1878D58321976FDD	جرّب أقوى ما عندك
+	9F2628D34157322511B0458CA08A0AD6	تم تحديد الهدف
+	2D6CF23D4807B52C06BEF183335F6DEC	تكنوفيجن
+	8849AA4942709041CDBAE6BE0E75CCC7	هذا كل ما عندك؟
+	B011404B41812833748557BC94EA1446	هذا محرج
+	FFA37C644DB09B9987C868B529B671E0	هذه النهاية
+	B1BA27134228FABDDF45BABFAD12D5B2	انتهى التدريب! إذا أردت المزيد من التمرين جرّب مباراة "لعب جماعي محلي" ضد بعض البوتات. وإذا كنت واثقاً من نفسك، اجمع أصدقاءك أو العب أونلاين! يمكنك فتح التدريب مرة أخرى لاحقاً من القائمة الرئيسية.
+	23BA79E6461A84E89C21C7A97120E7BD	انتهى الوقت
+	3FAAA6F244883610458D7597988518EB	سهلة جداً
+	6BDE157246D26A2D1AA392B36AC8ED66	التدريب
+	661260694026AD965F0E708A1E250B0A	اكتمل التدريب
+	7C50C190458941314566AAB930CBEA86	فريق الجامعة
+	92ED7F0D48DD05F790BC31A00EAA8ACB	بانتظار الآخرين...
+	97E4AFEF4FE09DF3F63D599B2C54E5AA	تبي قطعة من هذا؟
+	D6EA2A234CF2155AB76FAF9C8B1CA3F0	انتبه على البدلة
+	591DC33D43F10DA8ED1EF8836101E238	انتبه لكلامك
+	A7E6750C4A426CF1E01131ACD8E52C90	انتبه لخطواتك
+	41B411184B952B1CDA833CB5F9BF60E5	أراقبك
+	8806610342C699B9AE1CCC92B58E0320	خلصنا؟
+	0A022A494F017B8ADEBD07AE544E1259	سنرى
+	AA7B343C4F1F5B59E72FA18D1A88294F	أحسنت
+	CF839F714561350582D605B4B78D1F52	أحسنت
+	D17593CD47B69EAB52607A9A54CA5508	شو قاعد تسوي؟
+	85C3D0B148A77D3E28084D8A594DFBDC	صفصاف
+	7A858D144963ADE3A87DECA96338894F	أفسنتين
+	A1F9ABFB4BFE56EC771B3FAF55E3D296	تثاؤب
+	5602F7B048A5959D4DFA3E9D2BD64FF3	ما تقدر تنافس
+	37594A4B4FAB3A9B304EB8A59BF57937	تقدر *تصوّب* بـ {inputKey}
+	67A467C7449C18450CF6B48FE2766C10	أنت التالي
+	2AD41F34449AE566EFFB28AF969ADE0E	أنت ولا شيء
+ActionNames	(HoldToChargeUp)	(اضغط مطولاً للشحن)
+ActionNames	Aim	تصويب
+ActionNames	Attack	هجوم
+ActionNames	Dash	اندفاع
+ActionNames	Move	حركة
+ActionNames	MoveDown	تحرك للأسفل
+ActionNames	MoveLeft	تحرك لليسار
+ActionNames	MoveRight	تحرك لليمين
+ActionNames	MoveUp	تحرك للأعلى
+ActionNames	Parry	صدّ / عكس
+ActionNames	Interact	التقاط سلاح
+ActionNames	TauntNumber	استفزاز {Num}
+ActionNames	Throw	رمي السلاح
+Arenas	Assembly	المصنع
+Arenas	Hotel	الفندق
+Arenas	C7AE45B0489F419FE5C310B0B00541F5	الأدغال
+Arenas	E10B31E04A213BD452B5248CC4E3C611	الجسر العلوي
+Arenas	Random	عشوائي
+Arenas	Skyline	ناطحات السحاب
+Arenas	7B36E76445B2B12133E5CAAEBE3B4872	المترو
+CharacterNames	BotDifficultyEasy	سهل
+CharacterNames	BotDifficultyExpert	خبير
+CharacterNames	Ghost	غوست
+CharacterNames	BotDifficultyHard	صعب
+CharacterNames	BotDifficultyMaster	محترف
+CharacterNames	Max	ماكس
+CharacterNames	BotDifficultyMedium	متوسط
+CharacterNames	VanceSubtitle	المُصلِح
+CharacterNames	YukiSubtitle	الفانوس
+CharacterNames	GhostSubtitle	الكابوس
+CharacterNames	MaxSubtitle	المخضرم
+CharacterNames	Vance	فانس
+CharacterNames	Yuki	يوكي
+CharacterSelection	ReadyToStart	جاهز للبدء
+Credits	Artist	فنان
+Credits	Collaborators	متعاونون
+Credits	ConceptArtist	فنان التصاميم الأولية
+Credits	DevelopedWithTheAssistanceOf	طُوّرت بمساعدة
+Credits	EnvironmentArtist	فنان البيئات
+Credits	IconDesigner	مصمم الأيقونات
+Credits	LevelDesigners	مصممو المراحل
+Credits	Localization	الترجمة
+Credits	Music	الموسيقى
+Credits	Playtesters	المختبرون
+Credits	SpecialThanks	شكر خاص
+Dialogs	LeaveLobbyClientBody	هل أنت متأكد أنك تريد مغادرة الردهة والعودة إلى القائمة الرئيسية؟
+Dialogs	LeaveLobbyHostBody	هل أنت متأكد أنك تريد مغادرة الردهة والعودة إلى القائمة الرئيسية؟ سيتم فصل اللاعبين الآخرين.
+Dialogs	ComingSoonDialogTitle	قريباً
+Dialogs	LeaveLobbyTitle	جارٍ مغادرة الردهة...
+Error	ErrorDuringLogin	خطأ أثناء تسجيل الدخول
+Error	LicenseError	خطأ في الترخيص
+Error	GameUnlicensed	المستخدمون المسجلون لا يملكون ترخيصاً لهذه اللعبة. يرجى شراء Hyper Jam أو تسجيل الدخول بمستخدم يملك ترخيصاً صالحاً.
+Errors	StartMatchmakingFailure	لا يمكن بدء البحث عن مباراة الآن
+Errors	ConnectionLostError	انقطع الاتصال بالمضيف.
+Errors	ConnectionTimeoutError	انتهت مهلة الاتصال بالمضيف.
+Errors	SessionCreationFailedTitle	تعذّر إنشاء المباراة
+Errors	GenericNetworkError	حدث خطأ في الشبكة: {0}
+Errors	MatchmakingAuthFailure	فشل التحقق، يرجى فحص اتصالك
+Errors	MatchmakingSessionCreationFailure	فشل إنشاء جلسة البحث عن مباراة
+Errors	GameSessionEnded	انتهت جلسة اللعب
+Errors	MatchCancelledDialogTitle	أُلغيت المباراة
+Errors	ERROR_JOIN_IN_LOBBY_ONLY	المباراة بدأت بالفعل.
+Errors	ERROR_JOIN_IN_PROGRESS	المباراة بدأت بالفعل.
+Errors	MatchWasCancelled	أُلغيت المباراة.
+Errors	MatchmakingFailureTitle	فشل البحث عن مباراة
+Errors	NetworkFailure	فشل في الشبكة
+Errors	NotEnoughPlayersTitle	عدد اللاعبين غير كافٍ
+Errors	PrimaryPlayerMustHostTitle	لست اللاعب الأساسي
+Errors	PrimaryPlayerMustHostBody	فقط اللاعب الأساسي يستطيع استضافة مباراة أونلاين. هل تريد العودة إلى شاشة البداية لتصبح اللاعب الأساسي الآن؟
+Errors	HostClosedConnectionError	أغلق المضيف الاتصال.
+Errors	OutdatedServerError	نسخة اللعبة عند المضيف قديمة.
+Errors	NotEnoughPlayersToStartAMatchDesc	لا يوجد لاعبون كافون لبدء مباراة.
+Errors	NotEnoughPlayersToStartAnotherMatchDesc	لا يوجد لاعبون كافون لبدء مباراة أخرى.
+Errors	LANSessionCreationFailedBody	حدث خطأ أثناء إنشاء الردهة.
+Errors	SessionCreationFailedBody	حدث خطأ أثناء إنشاء المباراة الأونلاين. يرجى فحص اتصالك بالإنترنت والمحاولة مرة أخرى.
+Errors	NotEnoughPlayersToStartMatch	لم يكن هناك لاعبون كافون لبدء المباراة.
+Errors	OutdatedClientError	نسخة اللعبة هذه قديمة. يرجى إغلاق اللعبة والتحديث إلى آخر نسخة.
+Errors	TravelFailure	فشل الانتقال
+GameModes	BrawlGameRulesSubtitle	كل واحد لنفسه، نقاط للقتل والضرر
+GameModes	EliminationGameRulesSubtitle	فرق، نقاط للنجاة في الجولة
+GameplayTerms	Aim	تصويب
+GameplayTerms	Bot	بوت
+GameplayTerms	Classic	كلاسيكي
+GameplayTerms	Damage	الضرر
+GameplayTerms	Death	موت
+GameplayTerms	Kill	قتل
+GameplayTerms	Killed	قُتل
+GameplayTerms	LaserStrike	ضربة ليزر
+GameplayTerms	LastOneStanding	آخر الصامدين
+GameplayTerms	BotDifficultyMaster	محترف
+GameplayTerms	MatchPoint	نقطة الحسم
+GameplayTerms	NoTeam	بلا فريق
+GameplayTerms	Paused	متوقف مؤقتاً
+GameplayTerms	Regret	ندم
+GameplayTerms	Score	النقاط
+GameplayTerms	Skin	المظهر
+GameplayTerms	SurviveToWin!	انجُ لتفوز!
+GameplayTerms	Taunt	استفزاز
+GameplayTerms	TeamNumberFormat	الفريق {TeamNumber}
+GameplayTerms	TutorialBonus	مكافأة التدريب
+GameplayTerms	Winner	الفائز
+GameplayTerms	TeamColorFormat	الفريق {Color}
+GameRules	BasedOnPresetSubtitle	(مبني على)
+GameRules	PresetAlreadyExistsFormat	يوجد إعداد مسبق باسم "{PresetName}" بالفعل
+GameRules	InstagibSubtitle	كل ضرر قاتل
+GameRules	AllMutators	كل المعدِّلات
+GameRules	AllPerks	كل القدرات
+GameRules	AllWeapons	كل الأسلحة
+GameRules	DashingSubtitle	هل يستطيع اللاعبون الاندفاع
+GameRules	ParriesSubtitle	هل يستطيع اللاعبون الصدّ
+GameRules	ThrowingWeaponsSubtitle	هل يستطيع اللاعبون رمي الأسلحة
+GameRules	OverwritePresetDialogBody	هل أنت متأكد أنك تريد الحفظ فوق الإعداد "{PresetName}" الموجود؟
+GameRules	SlipperyGroundSubtitle	كأنك تمشي على الجليد!
+GameRules	AvailablePerks	القدرات المتاحة
+GameRules	AvailableWeapons	الأسلحة المتاحة
+GameRules	BrawlGamePresetTitle	عراك
+GameRules	SavedPresetNameMaxLengthError	لا يمكن أن يزيد عن {MaxChars} حرفاً
+GameRules	SameAsBuiltInPresetFormat	لا يمكن أن يطابق اسم إعداد مدمج
+GameRules	BrawlGamePresetDescription	قتال كلاسيكي كل واحد لنفسه
+GameRules	CombatSectionHeading	القتال
+GameRules	CustomGamePresetTitle	مخصص
+GameRules	CustomCombatDescription	قتال مخصص
+GameRules	CustomPerks	قدرات مخصصة
+GameRules	CustomWeapons	أسلحة مخصصة
+GameRules	DashingTitle	الاندفاع
+GameRules	NoLaserStrikesSubtitle	لا تعطِ اللاعبين ضربة ليزر وهم خارج اللعب
+GameRules	DraftBetweenRoundsTitle	اختيار قدرة بين الجولات
+GameRules	EliminationGamePresetTitle	إقصاء
+GameRules	FallingProtectionSubtitle	السقوط من الحافة يعيدك إلى ساحة اللعب
+GameRules	FallingProtectionDescription	الحماية من السقوط
+GameRules	EliminationScoreLimitSubtitleFormat	أول من يصل إلى {Points} نقطة
+GameRules	BrawlScoreLimitSubtitleFormat	أول من يصل إلى {ScoreLimit}
+GameRules	FirstToScoreLimit	أول من يصل إلى {ScoreLimit}
+GameRules	FreeForAll	كل واحد لنفسه
+GameRules	GameLengthTitle	طول المباراة
+GameRules	StartingPerksSubtitle	كم قدرة يختار اللاعبون قبل المباراة
+GameRules	TeamDamageSubtitle	كم ضرراً يصيب أعضاء فريقك
+GameRules	InstagibDescription	ضربة واحدة
+GameRules	LivesPerRoundTitle	الأرواح في كل جولة
+GameRules	LoadSavedPresetSectionHeading	تحميل إعداد محفوظ
+GameRules	LoadoutGamePresetTitle	تجهيز مسبق
+GameRules	GameLengthLong	طويلة
+GameRules	GameLengthMedium	متوسطة
+GameRules	EnterAtLeastCharactersFormat	يجب أن يكون {MinNumChars} أحرف على الأقل
+GameRules	WinByTwoSubtitle	يجب أن تتقدم بنقطتين لتفوز
+GameRules	MutatorsSectionHeading	المعدِّلات
+GameRules	NoPerkDraftingDescription	بلا اختيار قدرات
+GameRules	HealthPacksDescription	بلا علب صحة
+GameRules	LaserStrikesDescription	بلا ضربات ليزر
+GameRules	NoPerks	بلا قدرات
+GameRules	NoSavedPresets	لا توجد إعدادات محفوظة
+GameRules	NoLoadoutPerks	بلا قدرات بداية
+GameRules	SuddenDeathDescription	بلا موت مفاجئ
+GameRules	NoWeapons	بلا أسلحة
+GameRules	GameLengthNone	لا شيء
+GameRules	NotAvailableInThisScoringMode	غير متاح في طريقة النقاط هذه
+GameRules	4AA05EE846DA0D1951E6A182D5E947A8	نوع سلاح عشوائي واحد فقط متاح في كل جولة
+GameRules	UnlimitedAmmoSubtitle	بدّل سلاحك فقط عندما تريد!
+GameRules	OverwritePresetDialogTitle	الكتابة فوق الإعداد
+GameRules	ParriesTitle	الصدّ
+GameRules	PerksSectionHeading	القدرات
+GameRules	LoadoutGamePresetDescription	اختر القدرات أولاً ثم تعارك
+GameRules	NoHealthpacksSubtitle	يمنع ظهور علب الصحة
+GameRules	NoSuddenDeathSubtitle	يمنع بدء الموت المفاجئ
+GameRules	RandomStartingWeaponsDescription	أسلحة بداية عشوائية
+GameRules	RequiresTeamBasedScoringMode	يتطلب طريقة نقاط بالفرق
+GameRules	RequiresAtLeastOnePerk	يتطلب توفر قدرة واحدة على الأقل
+GameRules	LivesPerRoundSubtitle	تعود للحياة حتى تنفد أرواحك
+GameRules	SingleWeaponRoundsDescription	جولات بنفس السلاح
+GameRules	ScoringSectionHeading	النقاط
+GameRules	GameLengthShort	قصيرة
+GameRules	DraftBetweenRoundsSubtitle	هل يختار اللاعبون قدرة بعد كل جولة
+GameRules	SlipperyFloorDescription	أرضية زلقة
+GameRules	StartingPerksTitle	قدرات البداية
+GameRules	SurviveToRespawnSubtitleFormat	ابقَ حياً {Num} ثانية لتعيد زميلك للحياة
+GameRules	TakedownGamePresetDescription	ابقَ حياً ليعود زميلك للحياة
+GameRules	SurviveToRespawn	انجُ لتعيد الحياة
+GameRules	TagTeamSpawns	دخول بالتناوب
+GameRules	TagTeamSpawnsSubtitle	تناوبوا على القتال واحد ضد واحد
+GameRules	TakedownGamePresetTitle	الإسقاط
+GameRules	TeamDamageTitle	ضرر الفريق
+GameRules	EliminationGamePresetDescription	تعاونوا في شد الحبل
+GameRules	Teams	فرق
+GameRules	TeamsSectionHeading	فرق
+GameRules	ThrowingWeaponsTitle	رمي الأسلحة
+GameRules	ZeroGravityThrownWeaponsSubtitle	الأسلحة المرمية تطير حتى تصطدم بشيء!
+GameRules	UnlimitedAmmoDescription	ذخيرة لا نهائية
+GameRules	WinByTwo	الفوز بفارق نقطتين
+GameRules	WinByTwoTitle	الفوز بفارق نقطتين
+GameRules	ZeroGravityThrownWeaponsDescription	أسلحة مرمية بلا جاذبية
+GameRules	CharacterLimitFormat	{NumChars}/{MaxChars} حرف
+GameRules	LivesPerRoundSummaryFormat	{NumLives} {NumLives}|plural(one=روح,other=أرواح) في كل جولة
+GameRules	NumMutatorsOnOffFormat	{NumMutators} {NumMutators}|plural(one=معدِّل,other=معدِّلات) {OnOff}
+GameRules	NumMutatorsFormat	{NumMutators} {NumMutators}|plural(one=معدِّل,other=معدِّلات)
+GameRules	NumStartingPerksSummaryFormat	{NumPerks} {NumPerks}|plural(one=قدرة بداية,other=قدرات بداية)
+GameRules	NumPerks	{NumPerks} {NumPerks}|plural(one=قدرة,other=قدرات)
+GameRules	NumWeapons	{NumWeapons} {NumWeapons}|plural(one=سلاح,other=أسلحة)
+GameRules	ScoringModeFormat	نقاط {ScoringMode}
+GameUnits	HP	{0} صحة
+GameUnits	SecsCompact	{0} ث
+GameUnits	Secs	{0} ثانية
+GameUnits	Percent	{0}%
+IgniteYourOpponent	601EB2F2496ABD0D047EFB89742FE161	*أشعل* خصمك بهجمة!
+InGame.Prompt	Catch	التقط
+LegalText	EulaTitle	اتفاقية ترخيص المستخدم
+LegalText	EulaBody	للمتابعة يجب أن تكون قد قرأت ووافقت على اتفاقية ترخيص المستخدم، ويمكن قراءتها على: {URL}
+LoadoutPerkSelection	AddStack	زيادة مستوى
+LoadoutPerkSelection	RemoveStack	إنقاص مستوى
+LoadoutPicker	PicksLeftSuffix	{NumPicks}|plural(one=اختيار متبقٍ,other=اختيارات متبقية)
+LoadoutSelection	EveryoneReady	الكل جاهز؟
+LoadoutSelection	HeadingSubtitle	اختر {Num} قدرات تبدأ بها المباراة
+LoadoutSelection	Heading	قدرات البداية
+LoadoutUndo	CtrlZ	Ctrl Z
+Lobby	AvailableLobbiesSectionHeading	الردهات المتاحة
+Lobby	FriendLobbies	ردهات الأصدقاء
+Lobby	NearbyLobbies	الردهات القريبة
+Lobby	NoLobbiesOfTypeFound	لم يتم العثور على {lobbiesType}!
+MatchmakingErrors	AUTH_ERROR	فشل التحقق
+MatchmakingErrors	SIGNATURE_ERROR	تعذّر التحقق من توقيع النسخة
+MatchmakingErrors	PING_FAILED	تعذّر إكمال اختبار سرعة الاتصال
+MatchmakingErrors	CONNECTION_ERROR	تعذّر الاتصال بخوادم اللعبة، يرجى فحص اتصالك
+MatchmakingErrors	MATCHMAKING_CANCEL_TIMEOUT	خطأ أثناء إلغاء البحث عن مباراة
+MatchmakingErrors	PING_TOO_HIGH	التأخير مع خوادم اللعبة مرتفع جداً، يرجى فحص اتصالك
+MatchmakingErrors	MATCHMAKING_NO_LONGER_AVAILABLE	البحث عن مباراة لم يعد متاحاً، استخدم الردهات الخاصة بدلاً منه.
+MatchmakingErrors	MATCHMAKING_TIMEOUT	انتهت مهلة البحث عن مباراة
+MatchmakingErrors	NO_SERVERS_FOR_POOL	لا توجد خوادم متصلة، حاول لاحقاً
+MatchmakingErrors	GENERIC_ERROR	حدث خطأ غير معروف
+MenuPrompts	Accept	قبول
+MenuPrompts	All	الكل
+MenuPrompts	AllOff	إيقاف الكل
+MenuPrompts	AllOn	تشغيل الكل
+MenuPrompts	AllSlotsFullError	كل الخانات ممتلئة
+MenuPrompts	Assign	تعيين
+MenuPrompts	AssignToSlot	تعيين لخانة
+MenuPrompts	AtLeastOneRemotePlayerRequired	يلزم لاعب واحد بعيد على الأقل
+MenuPrompts	Authenticating	جارٍ التحقق
+MenuPrompts	Back	رجوع
+MenuPrompts	Backspace	مسح للخلف
+MenuPrompts	BecomePrimaryPlayer	كن اللاعب الأساسي
+MenuPrompts	BeginMatch	ابدأ المباراة
+MenuPrompts	BindControlPrompt	ربط
+MenuPrompts	Cancel	إلغاء
+MenuPrompts	CancelMatchmaking	إلغاء البحث عن مباراة
+MenuPrompts	Change	تغيير
+MenuPrompts	ChangeProfile	تغيير الملف الشخصي
+MenuPrompts	ChangeNickname	تغيير اللقب
+MenuPrompts	ChangeRules	تغيير القواعد
+MenuPrompts	ChangeUser	تغيير المستخدم
+MenuPrompts	Choose	اختيار
+MenuPrompts	ChooseProfile	اختر ملفاً شخصياً
+MenuPrompts	ChoosingCharacter...	يختار الشخصية...
+MenuPrompts	Choosing	يختار...
+MenuPrompts	Clear	مسح
+MenuPrompts	Configure	ضبط
+MenuPrompts	Confirm	تأكيد
+MenuPrompts	Connecting	جارٍ الاتصال
+MenuPrompts	ConnectingToServer...	جارٍ الاتصال بالخادم...
+MenuPrompts	Continue	متابعة
+MenuPrompts	CreatingMatch...	جارٍ إنشاء المباراة...
+MenuPrompts	Custom	مخصص
+MenuPrompts	Customise	تخصيص
+MenuPrompts	Customising	يخصّص
+MenuPrompts	CustomisingCharacter...	يخصّص الشخصية...
+MenuPrompts	Decline	رفض
+MenuPrompts	Deleting...	جارٍ الحذف...
+MenuPrompts	DiscardChanges	تجاهل التغييرات
+MenuPrompts	Done	تم
+MenuPrompts	Edit	تعديل
+MenuPrompts	EditRules	تعديل القواعد
+MenuPrompts	Empty	فارغ
+MenuPrompts	Epic	ملحمي
+MenuPrompts	Equip	تجهيز
+MenuPrompts	EquipItem	تجهيز {ItemType}
+MenuPrompts	Friends	الأصدقاء
+MenuPrompts	Full	كامل
+MenuPrompts	GameFound	تم العثور على مباراة
+MenuPrompts	GameRules	قواعد اللعب
+MenuPrompts	Half	نصف
+MenuPrompts	High	عالٍ
+MenuPrompts	HoldToDelete	اضغط مطولاً للحذف
+MenuPrompts	Host(Noun)	استضافة
+MenuPrompts	HostIsChoosingAnArena...	المضيف يختار الساحة...
+MenuPrompts	Hosting	يستضيف
+MenuPrompts	HostingOnline	استضافة أونلاين
+MenuPrompts	Ignore	تجاهل
+MenuPrompts	Invite	دعوة
+MenuPrompts	InviteFriends	دعوة الأصدقاء
+MenuPrompts	Join	انضمام
+MenuPrompts	JoinGame	الانضمام للعبة
+MenuPrompts	JoinSession	الانضمام للجلسة
+MenuPrompts	JoiningGame...	جارٍ الانضمام للعبة...
+MenuPrompts	LeaveLobby	مغادرة الردهة
+MenuPrompts	LeavingMatchIn...	مغادرة المباراة خلال...
+MenuPrompts	Load	تحميل
+MenuPrompts	LoadPreset	تحميل إعداد
+MenuPrompts	Loading	جارٍ التحميل
+MenuPrompts	LockedWhileMatchmaking	مقفل أثناء البحث عن مباراة
+MenuPrompts	LockedWhilePlaying	مقفل أثناء اللعب
+MenuPrompts	LoggingIn...	جارٍ تسجيل الدخول...
+MenuPrompts	Low	منخفض
+MenuPrompts	MeasuringLatency	جارٍ قياس التأخير
+MenuPrompts	Medium	متوسط
+MenuPrompts	New	جديد
+MenuPrompts	NewCharacterUnlock	فتح جديد لـ {CharacterName}
+MenuPrompts	NextMatchIn...	المباراة التالية خلال...
+MenuPrompts	No	لا
+MenuPrompts	None	لا شيء
+MenuPrompts	NotAvailableWhileMatchmaking	غير متاح أثناء البحث عن مباراة
+MenuPrompts	Off	إيقاف
+MenuPrompts	Okay	حسناً
+MenuPrompts	On	تشغيل
+MenuPrompts	OpenInBrowser	فتح في المتصفح
+MenuPrompts	Overwrite	الكتابة فوقه
+MenuPrompts	PlayingGame	يلعب {GameName}
+MenuPrompts	Random	عشوائي
+MenuPrompts	Randomise	عشوائي
+MenuPrompts	Ready	جاهز
+MenuPrompts	ReadyToPlay	جاهز للعب
+MenuPrompts	ReadyToStart	جاهز للبدء
+MenuPrompts	Refresh	تحديث
+MenuPrompts	ResetToDefault	إعادة للافتراضي
+MenuPrompts	Resume	استئناف
+MenuPrompts	ReturnToMainMenu	العودة إلى القائمة الرئيسية
+MenuPrompts	ReturnToTitleScreen	العودة إلى شاشة البداية
+MenuPrompts	SaveAsNewPreset	حفظ كإعداد جديد
+MenuPrompts	SaveAsPreset	حفظ كإعداد
+MenuPrompts	SaveOverExisting	الحفظ فوق الموجود
+MenuPrompts	SaveOverExistingPreset	الحفظ فوق الإعداد الموجود
+MenuPrompts	SavePresetAs	حفظ الإعداد باسم
+MenuPrompts	SearchAgain	ابحث مرة أخرى
+MenuPrompts	SearchFailed	فشل البحث
+MenuPrompts	SearchingForGame...	جارٍ البحث عن مباراة...
+MenuPrompts	Searching...	جارٍ البحث...
+MenuPrompts	Select	اختيار
+MenuPrompts	SignIn	تسجيل الدخول
+MenuPrompts	Spectate	مشاهدة
+MenuPrompts	Spectator	مشاهد
+MenuPrompts	StartMatchmaking	ابدأ البحث عن مباراة
+MenuPrompts	StopSpectating	إيقاف المشاهدة
+MenuPrompts	Toggle	تبديل
+MenuPrompts	Undo	تراجع
+MenuPrompts	View	عرض
+MenuPrompts	WaitingForHost...	بانتظار المضيف...
+MenuPrompts	WaitingForMorePlayers...	بانتظار المزيد من اللاعبين...
+MenuPrompts	WaitingForOtherPlayers...	بانتظار اللاعبين الآخرين...
+MenuPrompts	WaitingForOthers...	بانتظار الآخرين...
+MenuPrompts	WaitingForServer...	بانتظار الخادم...
+MenuPrompts	Yes	نعم
+MenuPrompts	RaritySkin	مظهر {Rarity}
+MenuPrompts	RarityTaunt	استفزاز {Rarity}
+MenuPrompts	XpAmount	{amount} خبرة
+MenuStringTable	Arcade	أركيد
+MenuStringTable	BackToLobby	العودة إلى الردهة
+MenuStringTable	CancelSearch	إلغاء البحث
+MenuStringTable	ChangeArena	تغيير الساحة
+MenuStringTable	ChangeCharacters	تغيير الشخصيات
+MenuStringTable	CombatChallenges	تحديات القتال
+MenuStringTable	Controls	التحكم
+MenuStringTable	Credits	الشكر والتقدير
+MenuStringTable	CrossPlatformMatchmaking	البحث عبر المنصات
+MenuStringTable	CustomiseControls	تخصيص التحكم
+MenuStringTable	Deathmatch	قتال حتى الموت
+MenuStringTable	JoinDiscord	ديسكورد
+MenuStringTable	Duel	مبارزة
+MenuStringTable	Gallery	المعرض
+MenuStringTable	HostCustomGame	استضافة لعبة مخصصة
+MenuStringTable	HostOnline	استضافة أونلاين
+MenuStringTable	Invite	دعوة
+MenuStringTable	JoinCustomGame	الانضمام للعبة مخصصة
+MenuStringTable	LeaveTutorial	مغادرة التدريب
+MenuStringTable	LeaveGame	مغادرة اللعبة
+MenuStringTable	LeaveMatch	مغادرة المباراة
+MenuStringTable	Loadout	تجهيز مسبق
+MenuStringTable	LocalVersus	لعب جماعي محلي
+MenuStringTable	LocalWireless	لاسلكي محلي
+MenuStringTable	MainMenu	القائمة الرئيسية
+MenuStringTable	Matchmaking	البحث عن مباراة
+MenuStringTable	Menu	القائمة
+MenuStringTable	Online	أونلاين
+MenuStringTable	OnlineQuickPlay	لعب سريع أونلاين
+MenuStringTable	Options	الإعدادات
+MenuStringTable	Party	حفلة
+MenuStringTable	Play	العب
+MenuStringTable	PressStart	اضغط Start
+MenuStringTable	PrivateLobby	ردهة خاصة
+MenuStringTable	PrivateMatch	مباراة خاصة
+MenuStringTable	PrivateOnline	أونلاين خاص
+MenuStringTable	QuickMatch	مباراة سريعة
+MenuStringTable	QuickPlay	لعب سريع
+MenuStringTable	Quit	خروج
+MenuStringTable	Ranked	مصنّف
+MenuStringTable	Ready	جاهز
+MenuStringTable	ReadyUp	استعد
+MenuStringTable	Rematch	مباراة أخرى
+MenuStringTable	Replays	الإعادات
+MenuStringTable	RestartMatch	إعادة المباراة
+MenuStringTable	Searching	جارٍ البحث
+MenuStringTable	Searching...	جارٍ البحث...
+MenuStringTable	Skins	المظاهر
+MenuStringTable	StartGame	ابدأ اللعب
+MenuStringTable	StartRecordingReplay	ابدأ تسجيل الإعادة
+MenuStringTable	StopRecordingReplay	أوقف تسجيل الإعادة
+MenuStringTable	Taunts	الاستفزازات
+MenuStringTable	TeamDeathmatch	قتال الفرق
+MenuStringTable	TeamDuel	مبارزة الفرق
+MenuStringTable	TimeTrials	سباق الوقت
+MenuStringTable	Training	تمرين
+MenuStringTable	Tutorial	التدريب
+MenuStringTable	Versus	مواجهة
+MenuStringTable	ViewReplays	عرض الإعادات
+NetworkFailures	RequiredPatchAvailableError	يتوفر تحديث مطلوب.
+NetworkFailures	RequiredSystemUpdateError	يلزم تحديث النظام.
+NetworkFailures	ConnectionErrorTitle	خطأ في الاتصال
+NetworkFailures	ServiceUnavailable	انقطع الاتصال بـ {0}.
+NetworkFailures	ControllerDisconnectedTitle	انفصلت يد التحكم
+NetworkFailures	GenericConnectionError	تعذّر الاتصال بالخدمات الأونلاين. يرجى فحص اتصالك.
+NetworkFailures	CouldNotRetrieveSessionAddressError	تعذّر الحصول على عنوان الجلسة.
+NetworkFailures	KickedTitle	انقطع الاتصال
+NetworkFailures	UnknownSessionError	فشل الانضمام للجلسة بسبب خطأ غير معروف.
+NetworkFailures	AcceptInviteFailedError	فشل استلام معلومات الجلسة من الدعوة المقبولة.
+NetworkFailures	ExitingLobbyLDNDeactivated	مغادرة الردهة لأن الاتصال المحلي توقف.
+NetworkFailures	NetworkError	خطأ في الشبكة
+NetworkFailures	PrivilegeErrorTitle	خطأ في الصلاحيات
+NetworkFailures	MustBeSignedInTitle	خطأ في الملف الشخصي
+NetworkFailures	ProfileErrorTitle	خطأ في الملف الشخصي
+NetworkFailures	ProfileChanged	تغيّر الملف الشخصي
+NetworkFailures	SessionErrorTitle	خطأ في الجلسة
+NetworkFailures	SessionInvalidError	الجلسة غير صالحة.
+NetworkFailures	SignInStatusChanged	تغيّرت حالة تسجيل الدخول. ستعود إلى شاشة الترحيب.
+NetworkFailures	MaxLocalPlayersError	عذراً، عدد المستخدمين أكبر مما تدعمه اللعبة. إذا استمرت المشكلة سجّل خروج كل المستخدمين وحاول مرة أخرى.
+NetworkFailures	PrimaryPlayerControllerDisconnectedSingleUser	انفصلت يد تحكم اللاعب الأساسي. يرجى إعادة توصيلها، أو اختيار مستخدم آخر ليصبح اللاعب الأساسي.
+NetworkFailures	SessionDoesNotExistError	الجلسة التي تحاول الانضمام لها غير موجودة.
+NetworkFailures	SessionIsFullError	الجلسة التي تحاول الانضمام لها ممتلئة.
+NetworkFailures	PrivilegeError	المستخدم "{PlayerName}" لا يملك الصلاحية المطلوبة. جرّب بمستخدم آخر.
+NetworkFailures	AgeRestrictionOnlinePrivilegeError	المستخدم "{PlayerName}" عليه قيود عمرية تمنعه من اللعب أونلاين.
+NetworkFailures	AgeRestrictionPrivilegeError	المستخدم "{PlayerName}" عليه قيود عمرية تمنعه من اللعب. جرّب بمستخدم آخر.
+NetworkFailures	AlreadyInSessionError	أنت موجود في هذه الجلسة بالفعل.
+NetworkFailures	ServiceDisconnected	يجب أن تكون متصلاً بـ {0} لتلعب أونلاين.
+NetworkFailures	InviteAcceptedWrongUserError	يجب أن تكون اللاعب الأساسي لتقبل دعوة. هل تريد العودة إلى شاشة البداية لتصبح اللاعب الأساسي الآن؟
+NetworkFailures	KickedMessageIdleTimeout	تم طردك بسبب عدم النشاط.
+NetworkFailures	KickedMessageGeneric	تم طردك من الخادم.
+NetworkFailures	KickedMessageWithReason	تم طردك: {0}
+NetworkFailures	PrimaryPlayerControllerDisconnected	انفصل {PlayerName}. يرجى إعادة الاتصال، أو اختيار مستخدم آخر ليصبح اللاعب الأساسي.
+NetworkFailures	MustBeSignedIn	{PlayerName}، يجب تسجيل الدخول لتلعب أونلاين.
+Notifications	MustChooseOrMakeProfile	اختر أو أنشئ ملفاً شخصياً لـ {DoSomeAction}
+Notifications	MustMakeNewProfile	يجب أن تنشئ ملفاً شخصياً لـ {DoSomeAction}
+Notifications	PlayerDisconnected	انفصل {PlayerName}
+Notifications	PlayerJoinedGame	انضم {PlayerName}
+Notifications	PlayerHasLeft	غادر {PlayerName}
+Notifications	PlayerLeftGame	غادر {PlayerName} اللعبة
+Notifications	PlayerStartedSpectating	بدأ {PlayerName} المشاهدة
+Perks	SurvivorHeader	*انجُ* من الهجمات القاتلة كل
+Perks	MindCrushHeader	الهجمات *تُربك* الخصوم كل
+Perks	CryogenesisHeader	الهجمات *تجمّد* الخصوم كل
+Perks	PyrogenesisHeader	الهجمات *تُشعل* الخصوم كل
+Perks	BloodRage	غضب الدم
+Perks	Bloodrunner	عدّاء الدم
+Perks	BloodRageHeader	تزيد *الضرر* بنسبة
+Perks	BloodRunnerHeader	تزيد *سرعة الحركة* بنسبة
+Perks	Bulletproof	مضاد للرصاص
+Perks	Cryogenesis	التجميد
+Perks	CyberHeart	قلب سايبر
+Perks	VampirismHeader	إحداث الضرر *يشفيك* بمقدار
+Perks	FistsOfSteel	قبضات فولاذية
+Perks	OverdriveHeader	تزيد *سرعة الهجوم* بنسبة
+Perks	FistsOfSteelHeader	تزيد *الضرر* بنسبة
+Perks	BulletproofHeader	تزيد *الصحة* بنسبة
+Perks	TitanHeader	تزيد *قوة الدفع* و*المقاومة* بنسبة
+Perks	PredatorHeader	تزيد *سرعة الحركة* بنسبة
+Perks	MindCrush	سحق العقل
+Perks	Overdrive	أقصى طاقة
+Perks	Predator	المفترس
+Perks	Pyrogenesis	الإشعال
+Perks	TurboDashHeader	تقلل *وقت انتظار الاندفاع* بنسبة
+Perks	CyberHeartHeader	تجدد *الصحة* بمعدل
+Perks	Survivor	الناجي
+Perks	Titan	العملاق
+Perks	TurboDash	اندفاع توربو
+Perks	Vampirism	مصاص دماء
+Perks	VampirismFooter	من الضرر الذي تحدثه
+Perks	CyberHeartFooter	في الثانية
+Perks	BloodRageFooter	عندما تكون الصحة منخفضة
+Perks	BloodRunnerFooter	عندما تكون الصحة منخفضة
+PlayerColors	Blue	أزرق
+PlayerColors	Orange	برتقالي
+PlayerColors	Pink	وردي
+PlayerColors	Purple	بنفسجي
+RasterAssets	ChooseArena	اختر الساحة
+RasterAssets	ChoosePlayers	اختر اللاعبين
+RasterAssets	ChooseTeams	اختر الفرق
+RasterAssets	DoubleKill	قتل مزدوج
+RasterAssets	Fight	قتال
+RasterAssets	Game	انتهت
+RasterAssets	HyperJam	Hyper Jam
+RasterAssets	PressStart	اضغط Start
+RasterAssets	SuddenDeath	موت مفاجئ
+RasterAssets	TripleKill	قتل ثلاثي
+RespawnPortrait	RespawningIn	العودة للحياة خلال
+SaveDataFailures	SaveIncompatibleTitle	بيانات حفظ غير متوافقة
+SaveDataFailures	SaveCorruptTitle	بيانات الحفظ تالفة
+SaveDataFailures	SaveCorruptBody	بيانات الحفظ تالفة. هل تريد استبدالها بحفظ جديد؟
+SaveDataFailures	SaveDifferentVersionBody	بيانات الحفظ الحالية لم تُنشأ بهذه النسخة من اللعبة. إذا تابعت سيتم استبدالها.
+SaveGameRules	EnterPresetName	أدخل اسم الإعداد
+SaveGameRules	KeyboardSubtitleText	يجب أن يكون بين 3 و 20 حرفاً
+SavePresets	ExistingPresets	الإعدادات الموجودة
+TeamSelect	ATeamIsEmptyError	أحد الفريقين فارغ
+TeamSelect	ChangeColors	تغيير الألوان
+TeamSelect	RandomiseTeamSides	توزيع عشوائي للفريقين
+TeamSelect	SwapBots	تبديل البوتات
+TeamSelect	TeamCantBeEmptyWarning	لا يمكن أن يكون الفريق فارغاً
+Tips	Tip1	شحن قاذف الصواريخ يجعل الصاروخ يلاحق هدفه. تستطيع استخدام هذا لتطلق حول العوائق وتفاجئ خصومك!
+Tips	Tip3	الاندفاع قبل إطلاق طعنة الكاتانا يساعدك على الوصول لخصوم خارج المدى بقليل.
+Tips	Tip8	القنابل تأخذ وقتاً لتصل، فصوّب على المكان الذي تتوقع أن يكون فيه خصمك لحظة انفجارها.
+Tips	Tip7	المطارق تحدث ضرراً كبيراً ودفعاً قوياً. هذا مفيد جداً في الخرائط التي فيها مخاطر تدفع الخصوم إليها!
+Tips	Tip9	إذا كان خصومك يصدّون قنابلك بسهولة، جرّب أن ترتدّ بها عن الجدران أو أن تسقطها عند أقدامهم.
+Tips	Tip6	الكاتانا يمكن شحنها لطعنة قوية، أو الضغط عليها لضربات سريعة. سلسلة من 3 ضربات تحدث ضرراً أكبر!
+Tips	Tip4	صدّ مقذوف الخصم يعكسه نحوه. لكن احذر من القنابل والصواريخ، فلا يمكنك عكس الانفجارات!
+Tips	Tip5	أحياناً يستحق الأمر أن تندفع خارج دائرة الموت المفاجئ لتأخذ سلاحاً إذا كانت صحتك تكفي للرحلة.
+Tips	Tip2	رمي سلاحك على خصم صحته منخفضة طريقة رائعة لإنهائه بينما سلاحك في وقت الانتظار.
+Tutorial	AimWith	*صوّب* بـ {inputKey}
+Tutorial	AttackWith	*اهجم* بـ {inputKey}
+Tutorial	ChargeAttacksByHolding	*اشحن الهجمات* بالضغط مطولاً على {inputKey}
+Tutorial	DashUsing	*اندفع* بـ {inputKey}
+Tutorial	DeflectProjectiles	*اعكس* المقذوفات بالصدّ {inputKey}
+Tutorial	FreezeYourOpponent	*جمّد* خصمك بهجمة!
+Tutorial	MoveUsing	*تحرك* بـ {inputKey}
+Tutorial	ParryWith	*صُدّ* بـ {inputKey}
+Tutorial	StrafePromptWhenUsingSingleStick	*تحرك جانبياً* بالضغط مطولاً على {inputKey}
+Tutorial	NewChallenger	ظهر منافس جديد!
+Tutorial	TutorialMatchIntroSubtitle	تعلّم طريقة اللعب
+Tutorial	LeaveThePlayArea	غادرت ساحة اللعب
+Tutorial	ReleaseChargedAttack	الآن أطلق هجمتك المشحونة!
+Tutorial	PickUpAWeapon	التقط سلاحاً
+Tutorial	DefeatYourOpponent	حاول *هزيمة* {NumberOfOpponents}|plural(one=خصمك,other=خصومك)!
+Tutorial	UseAllAmmo	استخدم كل *الذخيرة* بـ {inputKey}
+Tutorial	WeaponsBreakPrompt	الأسلحة *تنكسر* عندما تنفد ذخيرتها
+Tutorial	StrafePromptWhenUsingDualStick	تستطيع أيضاً *التحرك جانبياً* بالضغط مطولاً على {inputKey}
+UI	5EED8399452FE3B7A5486AB26E5C58FD	التحكم
+UI	EFEFBD0D43F624EA847B4D88AD0D5667	التحكم
+UI	ElapsedTimeFormat	الوقت المنقضي: {estimated}
+UI	21922B524341754064937BBC78D5EA35	خطأ في تسجيل الدخول
+UI	EstimatedTimeFormat	الوقت المتوقع: {estimated}
+UI	FoundGame!	تم العثور على مباراة!
+UI	...InvitedYouToPlayOnline	دعاك للعب أونلاين
+UI	QuickTip	نصيحة سريعة
+UI	SearchingForGame...	جارٍ البحث عن مباراة...
+UI	SurviveToWin!	انجُ لتفوز!
+UI	TheConnectionIsUnstable	الاتصال غير مستقر
+UI	4687060B4604DFB0E678498CF7945E1C	حدث خطأ غير معروف
+UI	Welcome	أهلاً بك
+UI.Announcement	RoundNumber	الجولة {roundNumber}
+UI.CharacterSelect	NicknameMinLettersPrompt	أدخل {chars} أحرف على الأقل
+UI.CharacterSelection	AlreadyTaken	محجوزة
+UI.CharacterSelection	ConfigureSpecificProfile	ضبط {ProfileName}
+UI.CharacterSelection	NoBots	بلا بوتات
+UI.CharacterSelection	NumberOfBots	{NumBots} {NumBots}|plural(one=بوت,other=بوتات)
+UI.CharacterSelection.Nicknames	ChooseANickname	اختر لقباً
+UI.Controls	RebindControlsPrefixGamepad	اضغط زر يد التحكم لـ {action}
+UI.Controls	RebindPrefixGeneric	اضغط الزر لـ {action}
+UI.Controls	RebindControlsPrefixKeyboard	اضغط زر الكيبورد لـ {action}
+UI.Controls	PressToCancelPrompt	اضغط {inputKey} للإلغاء
+UI.Credits	DevelopedWithTheAssistanceOf	طُوّرت بمساعدة
+UI.Credits	JakeRole	البيئات / المظاهر / الأدوات
+UI.Credits	AttributionLink	للقائمة الكاملة راجع: http://hyperjamgame.com/attribution
+UI.Credits	GreenlightTeamHeading	فريق Greenlight
+UI.Credits	HelpingHands	أيادٍ مساعدة
+UI.Credits	AttributionDescription	تستخدم Hyper Jam أصواتاً من Freesound، وأيقونات من GameIcons.net
+UI.Credits	D52053AF4025D74C27D721A9AEE404BB	تستخدم Hyper Jam محرك Unreal®. ‏Unreal® علامة تجارية أو علامة تجارية مسجلة لشركة Epic Games, Inc. في الولايات المتحدة الأمريكية وغيرها.\r\nمحرك Unreal®، حقوق النشر 1998 – 2019، Epic Games, Inc. جميع الحقوق محفوظة.
+UI.Credits	PatBoiteuxRole	رسام الأيقونات
+UI.Credits	MiddlewareProviders	البرمجيات الوسيطة
+UI.Credits	ChrisLeRole	النمذجة / الإكساء
+UI.Credits	B6F3AACE4D8214280D523197ADAAF45F	Paradise Warfare من Carpenter Brut. تأليف Franck Hueso.\r\nInferno Galore من Carpenter Brut. تأليف Franck Hueso وتوزيع Adrien Grousset.\r\n\r\nجميع حقوق المنتج وأصحاب الحقوق الآخرين في العمل المسجل محفوظة.\r\nما لم يُصرّح بغير ذلك، يُمنع نسخ هذه اللعبة أو تأجيرها أو إعارتها أو تبادلها أو استخدامها\r\nفي العروض العامة أو البث أو التوزيع الأونلاين للجمهور.
+UI.Credits	RomanRole	البرمجة / الإنتاج
+UI.Credits	SamRole	البرمجة / الفن التقني
+UI.Credits	CyrianRole	التحريك الهيكلي / الترجمة
+UI.Credits	SpecialThanks	شكر خاص
+UI.Credits	ThanksForPlaying	شكراً للعب!
+UI.Credits	F4DB8E0D4856EE659A3B8AA6DB0F47B2	شكراً لعائلاتنا الداعمة
+UI.Credits	GeordieRole	الواجهة / البرمجة
+UI.Credits	VoiceActing	الأداء الصوتي
+UI.Credits	Music	بمشاركة موسيقى
+UI.Discord	JoinDiscordDialogTitle	انضم إلى الديسكورد
+UI.Discord	JoinDiscordServerDialogBody	ادخل سيرفر الديسكورد لتنضم إلى مجتمع Hyper Jam!\r\nزُر  <a href="{URL}">{URLLabel}</>  أو امسح رمز QR بالأسفل.
+UI.FrameRateLimit	10A9296B4693EC028C41A8BEFA347831	حد معدل الإطارات
+UI.Friends	InviteFailed	فشلت الدعوة
+UI.Friends	Invited!	تمت الدعوة!
+UI.Friends	Inviting...	جارٍ الدعوة...
+UI.Friends	Joined	انضم
+UI.Friends	NoFriendsOnline!	لا يوجد أصدقاء متصلون!
+UI.Friends	NotPlayingHyperJam	لا يلعب Hyper Jam
+UI.GameRules	GameRulesSummary	{matchtype}، {scoreLimit}
+UI.InviteFriends	FailedToFetchFriends	تعذّر جلب قائمة الأصدقاء
+UI.Lobby	HostNewLobbySubtitle	أنشئ ردهتك الخاصة لينضم إليها الآخرون
+UI.Lobby	HostNewLobbyMenuItem	استضافة ردهة جديدة
+UI.MainMenu	0C8BC5FE4CEDA5B84A3C61A84F38EE46	1 ضد 1 بنقاط شد الحبل
+UI.MainMenu	C9C127F648A6FF52DD3E5FABCD212A2C	2 ضد 2 بنقاط شد الحبل
+UI.MainMenu	ArcadeSubtitle	تحديات لصقل مهاراتك
+UI.MainMenu	CCF90104433443C6CEB3CC9C38D0501E	اختر مجموعة قدرات قبل المباراة
+UI.MainMenu	A3D6D5C841532A264BBAF6B604E9BAED	قتال كلاسيكي كل واحد لنفسه
+UI.MainMenu	RankedMenuSubtitle	لعب تنافسي ضد لاعبين بمستواك
+UI.MainMenu	83DCFF4841538247D73433BB5ED85557	كل جولة مفاجأة مختلفة
+UI.MainMenu	MatchmakingMenuSubtitle	ابحث عن مباراة ودية ضد آخرين أونلاين
+UI.MainMenu	MatchmakingSubtitle	ابحث عن خصوم لمباريات أونلاين
+UI.MainMenu	OnlineMenuSubtitle	استضف مباراة أونلاين أو ابدأ البحث عن مباراة
+UI.MainMenu	LocalWirelessMenuSubtitle	استضف أو انضم لردهة خاصة عبر الواي فاي المحلي
+UI.MainMenu	PrivateOnlineMenuSubtitle	استضف أو انضم لردهة خاصة عبر الإنترنت
+UI.MainMenu	HostCustomGameMenuSubtitle	العب مباراة خاصة أونلاين مع أصدقائك
+UI.MainMenu	VersusSubtitle	العب مباريات مخصصة مع أصدقائك محلياً أو أونلاين
+UI.MainMenu	1A4A66824C2878331EFC088629F1A094	العب مباريات محلية ضد أصدقائك والبوتات
+UI.MainMenu	TimeTrialsMenuSubtitle	سابق الوقت وحسّن أداءك
+UI.MainMenu	CombatChallengesSubtitle	خض اختبارات شرسة للمهارة والصمود
+UI.MainMenu	B87E3A9E4BA6D1D5C3F99E87559C9301	انضم لأحد الطرفين في قتال كلاسيكي
+UI.Match	SuddenDeathIn	الموت المفاجئ خلال
+UI.Matchmaking	CrossplayPrompt	تدعم Hyper Jam البحث عبر المنصات، مما يساعد في إيجاد المباريات أسرع. إذا كنت لا تريد مواجهة لاعبين على منصات أخرى، يمكنك إيقاف البحث عبر المنصات من قائمة الإعدادات.
+UI.Options	AntiAliasing	تنعيم الحواف
+UI.Options	Borderless	بلا إطار
+UI.Options	CameraEffects	تأثيرات الكاميرا
+UI.Options	MouseCameraMode.Centered	في المنتصف
+UI.Options	ChooseResolution	اختر الدقة
+UI.Options	DisplayMode	وضع العرض
+UI.Options	Fullscreen	ملء الشاشة
+UI.Options	MouseCameraMode.LookAhead	النظر للأمام
+UI.Options	MouseCameraMode	كاميرا بالماوس فقط
+UI.Options	Music	الموسيقى
+UI.Options	OverallQuality	الجودة العامة
+UI.Options	PostProcessing	المعالجة اللاحقة
+UI.Options	0210675141C2F50D1C478080A49B9D2D	الدقة
+UI.Options	SeparateKeyboardPlayerLabel	فصل الكيبورد عن يد التحكم
+UI.Options	ShadowQuality	جودة الظلال
+UI.Options	MouseCameraMode.Shared	مشترك
+UI.Options	SoundEffects	المؤثرات الصوتية
+UI.Options	Textures	الخامات
+UI.Options	VisualEffects	التأثيرات المرئية
+UI.Options	Vsync	المزامنة العمودية
+UI.Options	Windowed	نافذة
+UI.Options.CrossplayLocked	BB4E9C2A45A4B08E8F02A48A0B4D8DB4	لا يمكن التغيير أثناء البحث عن مباراة
+UI.PerkSelect	ChooseANewPerk	اختر قدرة جديدة
+UI.PerkSelect	CurrentPerks	القدرات الحالية
+UI.PerkSelect	IsChoosingANewPerk	يختار قدرة جديدة
+UI.PerkSelect	UpNext	التالي
+UI.PerkSelect	ViewCurrentPerks	عرض القدرات الحالية
+UI.PrimaryMenu	WelcomeBackPlayer	أهلاً بعودتك، {ProfileName}
+UI.Prompts	Ignore	تجاهل
+UI.Prompts	InYourSession	في جلستك
+UI.Prompts	Invite	دعوة
+UI.Prompts	JoinGame	الانضمام للعبة
+UI.Scoreboard	LetsCheckTheScores	لنرَ النتائج
+UI.Scoreboard	NoDamageDealt	لم يحدث أي ضرر
+UI.Scoreboard	RoundXOver	انتهت الجولة {roundNumber}!
+UI.Signin	NoUserSignedIn	لا يوجد مستخدم مسجل
+UI.Skins	1822FEB84DA48C26BF8AAB84E8E58555	اختر المظهر
+UI.Splash	NotLoggedIn	غير مسجل الدخول
+UI.Stats	Ever	على الإطلاق
+UI.Stats	Killed	قتل
+UI.Stats	KilledBy	قُتل على يد
+UI.Stats	Nobody	لا أحد
+UI.Stats	NumberOfTimesPlural	{0} {0}|plural(one=مرة,other=مرات)
+UI.Stats	DeathsPlural	{0}|plural(one=موت,other=موت)
+UI.Stats	KillsPlural	{0}|plural(one=قتل,other=قتل)
+UI.Stats	RegretsPlural	{0}|plural(one=ندم,other=ندم)
+UI.Taunts	A7F7F16D479764D394F29883F30FF879	اختر الاستفزاز
+UI.Tutorial	EachRoundPlayersChoosePerk	بعد كل جولة، يختار كل لاعب قدرة
+UI.Tutorial	EarnPointsCallout	اكسب نقاطاً بالقتل والضرر والنجاة في الجولة
+UI.Tutorial	MustSurviveOneMoreRoundToWinCallout	عند الوصول لحد النقاط يجب أن تنجو جولة أخرى لتفوز!
+UI.Tutorial	F77CB7094975137FDE71948135DAF6AD	تكرار القدرة يقوّي تأثيرها
+UI.Tutorial	ExplainPerkOrder	صاحب المركز الأخير يختار القدرة أولاً!
+UI.Unlocks	YouHaveUnlocked	فتح جديد
+UI.XP	XpAmountEarned	كسبت {xpAmount}
+WeaponNames	Bow	قوس
+WeaponNames	Fists	قبضات
+WeaponNames	GrenadeLauncher	قاذف قنابل
+WeaponNames	Hammer	مطرقة
+WeaponNames	Katana	كاتانا
+WeaponNames	RocketLauncher	قاذف صواريخ
+XpRewards	Backfill	تعويض لاعب
+XpRewards	BotDifficulty	صعوبة البوتات
+XpRewards	MatchCompleted	مباراة مكتملة
+XpRewards	MatchDuration	مدة المباراة
+XpRewards	Performance	الأداء
+XpRewards	Win	فوز
