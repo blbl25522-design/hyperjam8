@@ -16,8 +16,10 @@ function Find-Game {
         }
     }
     foreach ($r in $roots | Select-Object -Unique) {
-        $p = Join-Path $r "steamapps\common\Hyper Jam"
-        if (Test-Path (Join-Path $p "HyperJam\Binaries\Win64\HyperJamSteam.exe")) { return $p }
+        # Steam can list libraries on drives that no longer exist (removed or unplugged disks).
+        # Join-Path throws on a missing drive, so build the path as text and skip it on error.
+        $p = $r.TrimEnd('\', '/') + "\steamapps\common\Hyper Jam"
+        try { if (Test-Path -LiteralPath "$p\HyperJam\Binaries\Win64\HyperJamSteam.exe") { return $p } } catch { }
     }
     return $null
 }
