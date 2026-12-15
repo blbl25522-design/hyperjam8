@@ -9,6 +9,26 @@ Two separate, independent mods for **Hyper Jam** (Steam, PC):
 
 Install one or both, in any order. Each has its own `install.bat` / `uninstall.bat`.
 
+## Screenshots / صور
+
+**8 players in one arena / 8 لاعبين في ساحة واحدة**
+
+![8 players in the Subway arena](docs/img/8players-arena.png)
+
+| 8-player character select / اختيار 8 لاعبين | 4v4 Takedown / فريقان 4 ضد 4 |
+|---|---|
+| ![8 players character select](docs/img/8players-select.png) | ![4v4 teams](docs/img/4v4-teams.png) |
+
+**End-of-match stats for 8 players / إحصائيات نهاية المباراة لـ 8 لاعبين**
+
+![8-player match stats](docs/img/8players-stats.png)
+
+**HyperJamArabic / التعريب**
+
+| القائمة الرئيسية | اختيار اللاعبين | القدرات |
+|---|---|---|
+| ![Arabic main menu](docs/img/arabic-menu.png) | ![Arabic player select](docs/img/arabic-select.png) | ![Arabic perks](docs/img/arabic-perks.png) |
+
 ---
 
 ## بالعربي
