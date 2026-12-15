@@ -13,6 +13,8 @@ local fixedColumns = {} -- column object address -> sync state
 local reported = false
 local reportedColor = false
 local reportedArena = false
+local reportedCards = false
+local CARD_ROW_WIDTH, CARD_FILL = 0.96, 0.8
 
 local function setupSelection(cs)
     if not valid(cs) then return end
@@ -86,12 +88,13 @@ end
 
 -- Lay out N columns of a canvas in one row so they fit on screen.
 -- origSpacing: the anchor distance the game uses between columns (made for 4).
-local function layoutRow(cc, origSpacing, width)
+-- fill: card size relative to the spacing (1 = as large as the original layout allows).
+local function layoutRow(cc, origSpacing, width, fill)
     if not valid(cc) then return end
     local n = cc:GetChildrenCount()
     if n <= 4 then return end
     local spacing = width / n
-    local scale = spacing / origSpacing
+    local scale = spacing / origSpacing * (fill or 1)
     for i = 0, n - 1 do
         local c = cc:GetChildAt(i)
         if valid(c) then
@@ -128,15 +131,17 @@ local function layoutStats()
 end
 
 
--- Extra colours: with 8 players each of the 4 characters can appear twice, and the game colours
--- players by character. The 2nd (3rd...) copy of a character gets its own PlayerColorSet,
--- set as the character's CurrentColorSet override (the same field team modes use).
+-- Unique colours: the game colours players by character, so with 8 players two players on the
+-- same character look the same. Every player gets their own colour, in slot order: the first
+-- player on a character keeps the character's colour, every other player gets the next unused
+-- colour of PALETTE. In matches the colour is set as the character's CurrentColorSet override
+-- (the field team modes use); on the character-select cards the card's tints are recoloured.
 local COLOR_FIELDS = { "MainColor", "ScoreBarColor", "ScoreBarGlowColor", "ScoreBarTipColor", "LightTextColor",
     "ControllerLightColor", "TeamBgColor", "TeamPortraitColorize", "TeamScrimColor", "CharSelectScrimColor",
     "DarkCardBg", "FloatingPlayerNameColor" }
--- hue in degrees, or -1 for white
-local ALT_HUE = { GangsterCharacter_C = -1, GhostCharacter_C = 0, MachoCharacter_C = 120, YukiCharacter_C = 180 }
-local EXTRA_HUES = { 55, 280, 150, 330 }
+local NATIVE = { GangsterCharacter_C = "Orange", GhostCharacter_C = "Pink", MachoCharacter_C = "Purple", YukiCharacter_C = "Blue" }
+-- extra colours as hue in degrees (-1 = white), then the other characters' colours
+local PALETTE = { 0, 125, -1, 178, 58, "Orange", "Pink", "Purple", "Blue" }
 local colorSets = {} -- hue -> UPlayerColorSet
 local ourSets = {}   -- address -> true
 local statics = {}   -- cached engine objects (lookups by name are slow in this build)
@@ -207,10 +212,130 @@ local function getColorSet(hue)
     return cs
 end
 
+local function nativeSet(name)
+    local k = "native" .. name
+    if not valid(statics[k]) then
+        statics[k] = StaticFindObject("/Game/Player/Character/CharacterColors/" .. name .. "PlayerColor.Default__" .. name .. "PlayerColor_C")
+    end
+    return statics[k]
+end
+
+local function setFor(color)
+    if type(color) == "string" then return nativeSet(color) end
+    return getColorSet(color)
+end
+
+local function hueOf(color)
+    if type(color) == "number" then return color end
+    local s = nativeSet(color)
+    if not valid(s) then return nil end
+    local c = s.MainColor
+    return (rgb2hsv(c.R, c.G, c.B))
+end
+
+-- list: { {order=, key=<character class name>, ...} } -> sets e.color for every entry
+local function assignColors(list)
+    table.sort(list, function(a, b) return a.order < b.order end)
+    local used = {}
+    for _, e in ipairs(list) do
+        local n = NATIVE[e.key]
+        e.color = nil
+        if n and not used[n] then used[n] = true; e.color = n end
+    end
+    for _, e in ipairs(list) do
+        if e.color == nil then
+            for _, p in ipairs(PALETTE) do
+                if not used[p] then used[p] = true; e.color = p; break end
+            end
+        end
+    end
+end
+
+-- recolour a tint shown by the game (made from the character's own colour) to another hue
+local function recolor(c, hue)
+    local h, s, v = rgb2hsv(c.R, c.G, c.B)
+    if hue < 0 then h, s, v = 0, s * 0.08, math.min(1, v * 1.05) else h = hue end
+    local r, g, b = hsv2rgb(h, s, v)
+    return { R = r, G = g, B = b, A = c.A }
+end
+
+local function near(a, b)
+    return math.abs(a.R - b.R) + math.abs(a.G - b.G) + math.abs(a.B - b.B) + math.abs(a.A - b.A) < 0.004
+end
+
+local cardTints = {} -- card address -> { field -> {orig=, set=} }
+local CARD_TINTS = {
+    { "Stroke", function(card) local m = card.strokeMaterial
+        if not valid(m) then return nil end
+        return m:K2_GetVectorParameterValue(FName("Color")) end,
+      function(card, c) card.strokeMaterial:SetVectorParameterValue(FName("Color"), c) end },
+    { "Scrim", function(card) return card.Scrim.ColorAndOpacity end,
+      function(card, c) card.Scrim:SetColorAndOpacity(c) end },
+    { "JoinBg", function(card) return card.JoinBg.ColorAndOpacity end,
+      function(card, c) card.JoinBg:SetColorAndOpacity(c) end },
+    { "Throbber", function(card) return card.ThrobberBorder.ContentColorAndOpacity end,
+      function(card, c) card.ThrobberBorder:SetContentColorAndOpacity(c) end },
+}
+
+-- hue = nil: show the game's own colour again
+local function tintCard(card, hue)
+    local key = card:GetAddress()
+    local st = cardTints[key]
+    if not st then
+        if hue == nil then return end
+        st = {}
+        cardTints[key] = st
+    end
+    for _, t in ipairs(CARD_TINTS) do
+        local okGet, cur = pcall(t[2], card)
+        if okGet and cur ~= nil then
+            cur = { R = cur.R, G = cur.G, B = cur.B, A = cur.A }
+            local s = st[t[1]]
+            local ours = s and near(cur, s.set)
+            if hue == nil then
+                if ours then t[3](card, s.orig) end
+                st[t[1]] = nil
+            else
+                local orig = ours and s.orig or cur
+                if not (ours and s.hue == hue) then
+                    local new = recolor(orig, hue)
+                    t[3](card, new)
+                    st[t[1]] = { orig = orig, set = new, hue = hue }
+                end
+            end
+        end
+    end
+end
+
+local function colorCards(cs)
+    local list = {}
+    cs.columnControllers:ForEach(function(_, e)
+        local col = e:get()
+        if not valid(col) then return end
+        local w = col.columnWidget
+        local card = valid(w) and w.CardWidget or nil
+        if not valid(card) then return end
+        local cc = {}
+        col:getCurrentCharacterClass(cc)
+        local cls = cc.CharacterClass
+        if valid(col.PlayerState) and cls and cls:IsValid() then
+            list[#list + 1] = { order = col.ColumnIndex, key = cls:GetFName():ToString(), card = card }
+        else
+            tintCard(card, nil)
+        end
+    end)
+    assignColors(list)
+    for _, e in ipairs(list) do
+        if e.color == NATIVE[e.key] then tintCard(e.card, nil) else tintCard(e.card, hueOf(e.color)) end
+    end
+end
+
+local assignedSet = {} -- character address -> colour set address we set
+local psColor = {}     -- player state address -> colour set of that player (FFA only)
+local players = {}     -- player state address -> { ps, key, order, own, color }
 local function applyColors()
     local chars = liveCharacters()
     if #chars < 2 then return end
-    local groups = {}
     -- team modes colour by team: if two players share a team index, leave colours to the game
     local teams, teamMode = {}, false
     for _, ch in ipairs(chars) do
@@ -227,51 +352,146 @@ local function applyColors()
         end
     end
     if teamMode then
+        psColor = {}
+        players = {}
         for _, ch in ipairs(chars) do
             if valid(ch) then
                 local cur = ch.CurrentColorSet
-                if valid(cur) and ourSets[cur:GetAddress()] and valid(ch.colorSetClass) then
+                local a = ch:GetAddress()
+                if valid(cur) and assignedSet[a] == cur:GetAddress() and valid(ch.colorSetClass) then
                     ch.CurrentColorSet = ch.colorSetClass:GetCDO()
                     ch:OnRep_CurrentColorSet()
                 end
+                assignedSet[a] = nil
             end
         end
         return
     end
+    -- Every player seen this session is remembered with their slot and character, so the
+    -- colours stay the same when players die (dead players have no character).
+    local changed = false
     for _, ch in ipairs(chars) do
         if valid(ch) then
             local ps = ch.PlayerState
             if valid(ps) then
-                local key = ch:GetClass():GetFName():ToString()
-                groups[key] = groups[key] or {}
                 local slot = 99
                 pcall(function() slot = ps.LastSlotIndex end)
-                table.insert(groups[key], { ch = ch, slot = slot, id = ps.PlayerId })
+                if slot < 0 or slot > 64 then slot = 99 end
+                local a = ps:GetAddress()
+                local key = ch:GetClass():GetFName():ToString()
+                local order = slot * 1000 + (ps.PlayerId % 1000)
+                local own = valid(ch.colorSetClass) and ch.colorSetClass:GetCDO() or nil
+                local e = players[a]
+                if not e or e.key ~= key or e.order ~= order then
+                    players[a] = { ps = ps, key = key, order = order, own = own }
+                    changed = true
+                end
             end
         end
     end
-    for key, list in pairs(groups) do
-        table.sort(list, function(a, b) if a.slot ~= b.slot then return a.slot < b.slot end return a.id < b.id end)
-        for n, e in ipairs(list) do
-            local ch = e.ch
+    for a, e in pairs(players) do
+        if not valid(e.ps) then players[a] = nil; psColor[a] = nil; changed = true end
+    end
+    if changed then
+        local list = {}
+        for _, e in pairs(players) do list[#list + 1] = e end
+        assignColors(list)
+        for a, e in pairs(players) do
+            local want = (e.color == NATIVE[e.key] and valid(e.own)) and e.own or setFor(e.color)
+            psColor[a] = valid(want) and want or nil
+        end
+    end
+    for _, ch in ipairs(chars) do
+        local ps = valid(ch) and ch.PlayerState or nil
+        local want = valid(ps) and psColor[ps:GetAddress()] or nil
+        if valid(want) then
+            local a = ch:GetAddress()
             local cur = ch.CurrentColorSet
-            local curOurs = valid(cur) and ourSets[cur:GetAddress()]
             -- the game's own FFA colour is the CDO of the character's colour class
             local own = ch.colorSetClass
             local curDefault = valid(cur) and valid(own) and cur:GetClass():GetAddress() == own:GetAddress()
-            if n == 1 then
-                if curOurs then
-                    ch.CurrentColorSet = own:GetCDO()
-                    ch:OnRep_CurrentColorSet()
-                end
-            elseif not valid(cur) or curOurs or curDefault then -- leave team-mode colours alone
-                local hue = (n == 2) and ALT_HUE[key] or EXTRA_HUES[((n - 3) % #EXTRA_HUES) + 1]
-                if hue == nil then hue = EXTRA_HUES[1] end
-                local want = getColorSet(hue)
-                if valid(want) and (not valid(cur) or cur:GetAddress() ~= want:GetAddress()) then
+            local curOurs = valid(cur) and assignedSet[a] == cur:GetAddress()
+            if not valid(cur) or curOurs or curDefault then -- leave other (team-mode) colours alone
+                if not valid(cur) or cur:GetAddress() ~= want:GetAddress() then
                     ch.CurrentColorSet = want
                     ch:OnRep_CurrentColorSet()
                 end
+                assignedSet[a] = want:GetAddress()
+            end
+        end
+    end
+end
+
+-- Round scoreboard (FFA): one column widget per player, coloured from the player state's colour.
+local ffaColumns = {}
+NotifyOnNewObject("/Game/Core/Scoreboard/ScoreboardColumns/ScoreboardFFAColumnWidget.ScoreboardFFAColumnWidget_C",
+    function(o) ffaColumns[#ffaColumns + 1] = o end)
+
+local function tintImage(img, c)
+    if not valid(img) then return end
+    local cur = img.Brush.TintColor.SpecifiedColor
+    if math.abs(cur.R - c.R) + math.abs(cur.G - c.G) + math.abs(cur.B - c.B) > 0.004 then
+        img:SetBrushTintColor({ SpecifiedColor = { R = c.R, G = c.G, B = c.B, A = cur.A }, ColorUseRule = 0 })
+    end
+end
+
+local function colorScoreboard()
+    for i = #ffaColumns, 1, -1 do
+        local col = ffaColumns[i]
+        if not valid(col) then table.remove(ffaColumns, i) else
+            local ps = col.PlayerState
+            local cs = valid(ps) and psColor[ps:GetAddress()] or nil
+            if valid(cs) then
+                local main, glow = cs.ScoreBarColor, cs.ScoreBarGlowColor
+                tintImage(col.BarForeground, main)
+                tintImage(col.BarForegroundCap, main)
+                tintImage(col.ScoreCursorForeground, main)
+                tintImage(col.BarGlow, glow)
+                tintImage(col.BarGlowCap, glow)
+                tintImage(col.ScoreCursorGlow, glow)
+                local m = col.GlowCrown and col.GlowCrown.Brush.ResourceObject
+                if valid(m) and m:GetClass():GetFName():ToString() == "MaterialInstanceDynamic" then
+                    m:SetVectorParameterValue(FName("Color"), main)
+                    m:SetVectorParameterValue(FName("GlowColor"), glow)
+                end
+                local b = col.BakedTextWidget
+                if valid(b) then
+                    local t = b.TextColor
+                    if math.abs(t.R - main.R) + math.abs(t.G - main.G) + math.abs(t.B - main.B) > 0.004 then
+                        b:SetColor({ R = main.R, G = main.G, B = main.B, A = t.A }, glow)
+                    end
+                end
+            end
+        end
+    end
+end
+
+-- Perk selection between rounds: "<player>" / "next: <player>" titles use the player state's colour.
+local perkScreens = {}
+NotifyOnNewObject("/Game/Core/ItemSelection/ItemSelectionWidget.ItemSelectionWidget_C",
+    function(o) perkScreens[#perkScreens + 1] = o end)
+
+local function colorPerkTitles()
+    for i = #perkScreens, 1, -1 do
+        local w = perkScreens[i]
+        if not valid(w) then table.remove(perkScreens, i) else
+            local m = w.manager
+            if valid(m) then
+                local names = w.playerNameWidgets
+                m.playerOrder:ForEach(function(k, e)
+                    local ps = e:get()
+                    local cs = valid(ps) and psColor[ps:GetAddress()] or nil
+                    if not valid(cs) or k > names:GetArrayNum() then return end
+                    local nw = names[k]
+                    if not valid(nw) then return end
+                    local main, glow = cs.ScoreBarColor, cs.ScoreBarGlowColor
+                    local t = nw.titleColor
+                    if math.abs(t.R - main.R) + math.abs(t.G - main.G) + math.abs(t.B - main.B) > 0.004 then
+                        nw.titleColor = { R = main.R, G = main.G, B = main.B, A = t.A }
+                        nw.titleGlowColor = { R = glow.R, G = glow.G, B = glow.B, A = nw.titleGlowColor.A }
+                        if valid(nw.BakedTextWidget) then nw.BakedTextWidget:SetColor(nw.titleColor, nw.titleGlowColor) end
+                    end
+                end)
             end
         end
     end
@@ -311,6 +531,31 @@ local function fixScoreWidgets()
             if valid(rb) then
                 local o = rb.Slot:GetOffsets()
                 if o.Bottom < 190 then rb.Slot:SetOffsets({ Left = o.Left, Top = o.Top, Right = o.Right, Bottom = 190 }) end
+            end
+            -- The bars take the player state's colour (the character's own colour). Each bar's
+            -- controller eases its bar, glow and name from LerpColor towards DesiredColor, and
+            -- the game resets DesiredColor every frame: stop the easing and hold LerpColor at the
+            -- player's unique colour.
+            if next(psColor) ~= nil then
+                w.scoreBars:ForEach(function(_, e)
+                    local ctrl = e:get()
+                    if not valid(ctrl) then return end
+                    local ps = ctrl.PlayerState
+                    local cs = valid(ps) and psColor[ps:GetAddress()] or nil
+                    if not valid(cs) then return end
+                    local want, cur = cs.ScoreBarColor, ctrl.LerpColor
+                    if ctrl.ColorFlashEase ~= 0 then ctrl.ColorFlashEase = 0 end
+                    if math.abs(cur.R - want.R) + math.abs(cur.G - want.G) + math.abs(cur.B - want.B) > 0.004 then
+                        ctrl.LerpColor = { R = want.R, G = want.G, B = want.B, A = 1 }
+                    end
+                    local name = ctrl.Name
+                    if valid(name) then
+                        local nc = name.ColorAndOpacity
+                        if math.abs(nc.R - want.R) + math.abs(nc.G - want.G) + math.abs(nc.B - want.B) > 0.004 then
+                            name:SetColorAndOpacity({ R = want.R, G = want.G, B = want.B, A = nc.A })
+                        end
+                    end
+                end)
             end
         end
     end
@@ -418,6 +663,14 @@ LoopAsync(200, function()
             local ok, err = pcall(fixScoreWidgets)
             if not ok and not reported then reported = true log("score layout error: " .. tostring(err)) end
         end
+        if #ffaColumns > 0 and next(psColor) ~= nil then
+            local ok, err = pcall(colorScoreboard)
+            if not ok and not reportedCards then reportedCards = true log("scoreboard colour error: " .. tostring(err)) end
+        end
+        if #perkScreens > 0 and next(psColor) ~= nil then
+            local ok, err = pcall(colorPerkTitles)
+            if not ok and not reportedCards then reportedCards = true log("perk title colour error: " .. tostring(err)) end
+        end
         if #teamScenes > 0 then
             local ok, err = pcall(layoutTeamSelect)
             if not ok and not reported then reported = true log("team layout error: " .. tostring(err)) end
@@ -438,7 +691,13 @@ LoopAsync(200, function()
             end
         end)
         local w = cs.selectionWidget
-        if valid(w) then pcall(layoutRow, w.ColumnsContainer, 0.1805, 0.9) end
+        -- the cards are taller than the column spacing allows for 8: shrink them a bit more so
+        -- there is a gap between neighbours
+        if valid(w) then pcall(layoutRow, w.ColumnsContainer, 0.1805, CARD_ROW_WIDTH, CARD_FILL) end
+        if colorTick % 2 == 0 then
+            local ok, err = pcall(colorCards, cs)
+            if not ok and not reportedCards then reportedCards = true log("card colour error: " .. tostring(err)) end
+        end
     end)
     return false
 end)

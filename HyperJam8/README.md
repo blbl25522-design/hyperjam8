@@ -4,7 +4,7 @@ Two separate, independent mods for **Hyper Jam** (Steam, PC):
 
 | Mod | What it does | Download |
 |---|---|---|
-| **HyperJam8** | 8 local players instead of 4 (controllers + keyboard), more loot and a bigger sudden-death ring when more than 4 play | `HyperJam8-v1.1.0.zip` (Releases) |
+| **HyperJam8** | 8 local players instead of 4 (controllers + keyboard), more loot and a bigger sudden-death ring when more than 4 play | `HyperJam8-v1.2.0.zip` (Releases) |
 | **HyperJamArabic** | Full Arabic translation: menus, modes, rules, perks, settings, headings | `HyperJamArabic-v1.0.0.zip` (Releases) |
 
 Install one or both, in any order. Each has its own `install.bat` / `uninstall.bat`.
@@ -16,6 +16,7 @@ Install one or both, in any order. Each has its own `install.bat` / `uninstall.b
 مودان منفصلان للعبة **Hyper Jam**:
 
 - **HyperJam8**: يرفع عدد اللاعبين المحليين من 4 إلى 8 (أيادي تحكم + كيبورد). وكلما زاد عدد اللاعبين عن 4 تزيد الأسلحة، وتظهر علب الصحة أسرع، وتكبر دائرة الموت المفاجئ.
+  لكل لاعب لون خاص به لا يتكرر (حتى لو اختار لاعبان نفس الشخصية)، وبطاقات اختيار الشخصيات متباعدة بلا تداخل.
 - **HyperJamArabic**: تعريب كامل للقوائم والأنماط والقواعد والقدرات والإعدادات والعناوين.
 
 ثبّت أي واحد منهما أو الاثنين معًا، وبأي ترتيب. لكل مود ملف `install.bat` للتثبيت و`uninstall.bat` للحذف.
@@ -39,6 +40,12 @@ Install one or both, in any order. Each has its own `install.bat` / `uninstall.b
   | `VirtualPads` | التعامل مع الأيادي الوهمية |
   | `ScaleLoot` | زيادة الأسلحة والصحة |
   | `ScaleRing` | تكبير دائرة الموت المفاجئ |
+
+### ألوان اللاعبين (من الإصدار 1.2.0)
+- أول لاعب على كل شخصية يأخذ لونها الأصلي (فانس برتقالي، غوست وردي، ماكس بنفسجي، يوكي أزرق).
+- من يختار شخصية مكررة يأخذ لونًا جديدًا بالترتيب: أحمر، أخضر، أبيض، سماوي.
+- اللون نفسه يظهر في بطاقة الاختيار، وحول الشخصية في المباراة، وفي أشرطة النقاط، ولوحة نتائج الجولة، وشاشة اختيار القدرات.
+- في أنماط الفرق تبقى ألوان الفرق كما هي في اللعبة.
 
 ### كيف يزيد اللوت والمساحة مع عدد اللاعبين (أكثر من 4)
 - **الأسلحة**: منحنى سرعة ظهور الأسلحة يتمدد بنسبة عدد اللاعبين ÷ 4، فيبقى عدد أكبر من الأسلحة في الساحة.
@@ -78,6 +85,8 @@ What scales when more than 4 play, with N = number of players:
 | Sudden-death ring | Its radius follows `initialRadius / (1 + speed × t)`; `initialRadius` × √(N/4) keeps the same space per player | — |
 
 The arenas themselves are fixed 3D levels and are not resized.
+
+**Player colours (v1.2.0).** Every player gets a colour no one else has, even when several pick the same character. The first player on each character keeps its own colour (Vance orange, Ghost pink, Max purple, Yuki blue). Duplicates get red, green, white, then cyan. The same colour is used on the select card, around the character, on the score bars, the round scoreboard and the perk screen. Team modes keep the game's team colours. The 8 character-select cards are spaced out so they no longer overlap.
 
 ### HyperJamArabic notes
 - **No game files are distributed.** The installer builds `HyperJam-WindowsNoEditor_AR_P.pak` on your PC from your own game's English localization and heading textures. It replaces them with the Arabic translation (`data/ar.tsv`), our own Arabic heading pictures (`data/heads`) and Noto Sans Arabic (SIL OFL).
