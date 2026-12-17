@@ -143,11 +143,30 @@ local COLOR_FIELDS = { "MainColor", "ScoreBarColor", "ScoreBarGlowColor", "Score
     "ControllerLightColor", "TeamBgColor", "TeamPortraitColorize", "TeamScrimColor", "CharSelectScrimColor",
     "DarkCardBg", "FloatingPlayerNameColor" }
 local NATIVE = { GangsterCharacter_C = "Orange", GhostCharacter_C = "Pink", MachoCharacter_C = "Purple", YukiCharacter_C = "Blue" }
--- extra colours as hue in degrees (-1 = white), then the other characters' colours
-local PALETTE = { 0, 125, -1, 178, 52, "Orange", "Pink", "Purple", "Blue", 88 }
+-- A colour is a character's own colour set (by name) or a number: a hue in degrees, or one of
+-- VARIANTS, which also cap saturation (s) and brightness (v) so colours differ in lightness
+-- too, not only in hue. Caps can be applied again without drifting.
+local VARIANTS = {
+    [-1] = { h = 0, s = 0.08, vm = 1.05 },   -- white
+    [1335] = { h = 330, s = 0.62 },          -- light pink
+}
+-- Darker colours (brown, black) were tried: characters are outlined with a glow, so a dark
+-- outline is invisible and brown reads as orange. Every colour here is far from the others.
+local function spec(id) return VARIANTS[id] or { h = id } end
+local function applySpec(h, s, v, id)
+    local x = spec(id)
+    if x.s then s = math.min(s, x.s) end
+    if x.v then v = math.min(v, x.v) end
+    if x.vm then v = math.min(1, v * x.vm) end
+    return x.h, s, v
+end
+-- The Ghost's own magenta is too close to red and purple: Ghost players get light pink instead.
+local REMAP = { Pink = 1335 }
+-- extra colours for players without a pick, in order
+local PALETTE = { 0, 125, -1, 58, "Orange", 1335, "Purple", "Blue" }
 -- Colours a player can pick on the character-select card with LB/RB (keyboard Q/E), in order:
--- orange, yellow, lime, green, cyan, blue, purple, pink, red, white.
-local CHOICES = { "Orange", 52, 88, 125, 178, "Blue", "Purple", "Pink", 0, -1 }
+-- orange, yellow, green, blue, purple, light pink, red, white.
+local CHOICES = { "Orange", 58, 125, "Blue", "Purple", 1335, 0, -1 }
 local picks = {} -- controller id -> picked colour (kept for the whole session)
 local colorSets = {} -- hue -> UPlayerColorSet
 local ourSets = {}   -- address -> true
@@ -217,11 +236,10 @@ local function getColorSet(hue)
     for _, f in ipairs(COLOR_FIELDS) do
         local c = base[f]
         local h, sat, v = rgb2hsv(c.R, c.G, c.B)
-        if hue < 0 then sat = sat * 0.08; v = math.min(1, v * 1.05) end
-        local r, g, b = hsv2rgb(hue < 0 and 0 or hue, sat, v)
+        local r, g, b = hsv2rgb(applySpec(h, sat, v, hue))
         cs[f] = { R = r, G = g, B = b, A = c.A }
     end
-    cs.SortIndex = 10 + (hue < 0 and 0 or math.floor(hue))
+    cs.SortIndex = 10 + math.floor(spec(hue).h)
     colorSets[hue] = cs
     ourSets[cs:GetAddress()] = true
     return cs
@@ -274,6 +292,7 @@ local function assignColors(list)
     end
     for _, e in ipairs(list) do
         local n = NATIVE[e.key]
+        n = REMAP[n] or n
         if e.color == nil and n and not used[n] then used[n] = true; e.color = n end
     end
     for _, e in ipairs(list) do
@@ -288,8 +307,7 @@ end
 -- recolour a tint shown by the game (made from the character's own colour) to another hue
 local function recolor(c, hue)
     local h, s, v = rgb2hsv(c.R, c.G, c.B)
-    if hue < 0 then h, s, v = 0, s * 0.08, math.min(1, v * 1.05) else h = hue end
-    local r, g, b = hsv2rgb(h, s, v)
+    local r, g, b = hsv2rgb(applySpec(h, s, v, hue))
     return { R = r, G = g, B = b, A = c.A }
 end
 
@@ -665,9 +683,11 @@ local function hueDiff(a, b)
 end
 
 local function needsHue(c, hue)
-    local h, s = rgb2hsv(c.R, c.G, c.B)
-    if s < 0.2 then return false end -- white/grey (and our white, once applied)
-    return hue < 0 or hueDiff(h, hue) > 3
+    local h, s, v = rgb2hsv(c.R, c.G, c.B)
+    if s < 0.2 then return false end -- white/grey (and our white/black, once applied)
+    local x = spec(hue)
+    if x.s and x.s < 0.2 then return true end
+    return hueDiff(h, x.h) > 3 or (x.s ~= nil and s > x.s + 0.02) or (x.v ~= nil and v > x.v + 0.02)
 end
 
 local function recolorTree(x, hue, depth)
