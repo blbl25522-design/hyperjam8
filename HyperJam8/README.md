@@ -4,7 +4,7 @@ Two separate, independent mods for **Hyper Jam** (Steam, PC):
 
 | Mod | What it does | Download |
 |---|---|---|
-| **HyperJam8** | 8 local players instead of 4 (controllers + keyboard), more loot and a bigger sudden-death ring when more than 4 play | `HyperJam8-v1.3.0.zip` (Releases) |
+| **HyperJam8** | 8 local players instead of 4 (controllers + keyboard), more loot and a bigger sudden-death ring when more than 4 play | `HyperJam8-v1.4.0.zip` (Releases) |
 | **HyperJamArabic** | Full Arabic translation: menus, modes, rules, perks, settings, headings | `HyperJamArabic-v1.0.0.zip` (Releases) |
 
 Install one or both, in any order. Each has its own `install.bat` / `uninstall.bat`.
@@ -47,6 +47,7 @@ Install one or both, in any order. Each has its own `install.bat` / `uninstall.b
 - اللون نفسه يظهر في بطاقة الاختيار، وحول الشخصية في المباراة، وفي أشرطة النقاط، ولوحة نتائج الجولة، وشاشة اختيار القدرات.
 - في أنماط الفرق تبقى ألوان الفرق كما هي في اللعبة.
 - من الإصدار 1.3.0: الألوان تبقى ثابتة في كل الجولات وعند إعادة المباراة، وليزر الضربة الجوية للاعب الميت وعلامته وانفجاره بلون اللاعب، وخط اسم اللاعب في شاشة القدرات بلونه، واسم اللاعب التالي لا يخرج من إطاره، وبطاقات نهاية المباراة لا تتداخل وكل بطاقة بلون لاعبها.
+- من الإصدار 1.4.0: كل لاعب يختار لونه في شاشة اختيار اللاعبين بـ LB/RB (أو Q/E بالكيبورد) من 10 ألوان، ولا يتكرر لون. وفي شاشة اختيار الفرق (الإقصاء والإسقاط) اضغط RT (أو T) لـ 4 فرق 2ضد2ضد2ضد2: انتقل بين الفرق بالأعلى/الأسفل، وX للتوزيع العشوائي، وRT مرة ثانية يرجع لفريقين. كل فريق يبدأ في زاوية من الساحة.
 
 ### كيف يزيد اللوت والمساحة مع عدد اللاعبين (أكثر من 4)
 - **الأسلحة**: منحنى سرعة ظهور الأسلحة يتمدد بنسبة عدد اللاعبين ÷ 4، فيبقى عدد أكبر من الأسلحة في الساحة.
@@ -90,6 +91,8 @@ The arenas themselves are fixed 3D levels and are not resized.
 **Player colours (v1.2.0).** Every player gets a colour no one else has, even when several pick the same character. The first player on each character keeps its own colour (Vance orange, Ghost pink, Max purple, Yuki blue). Duplicates get red, green, white, then cyan. The same colour is used on the select card, around the character, on the score bars, the round scoreboard and the perk screen. Team modes keep the game's team colours. The 8 character-select cards are spaced out so they no longer overlap.
 
 **v1.3.0.** Colours now stay the same in every round and after a rematch (before, they reset after round 1). A dead player's airstrike laser, target marker and explosion use that player's colour. The perk screen underline uses the player's colour and long next-player names fit their box. The match-end stats cards no longer overlap and each card is tinted with its player's colour.
+
+**v1.4.0.** Colour picker: on the character select screen each player cycles their colour with LB/RB (Q/E on keyboard) through 10 colours; colours already taken are skipped. Four teams: on the team select screen (Elimination and Takedown) press RT (T on keyboard) to switch to 4 teams (2v2v2v2). Move between teams with up/down, X shuffles, RT again goes back to 2 teams. Each team starts in its own corner; the round scoreboard is scaled to fit 4 teams and the small 2-team score bar is hidden.
 
 ### HyperJamArabic notes
 - **No game files are distributed.** The installer builds `HyperJam-WindowsNoEditor_AR_P.pak` on your PC from your own game's English localization and heading textures. It replaces them with the Arabic translation (`data/ar.tsv`), our own Arabic heading pictures (`data/heads`) and Noto Sans Arabic (SIL OFL).

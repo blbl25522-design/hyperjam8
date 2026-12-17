@@ -144,7 +144,11 @@ local COLOR_FIELDS = { "MainColor", "ScoreBarColor", "ScoreBarGlowColor", "Score
     "DarkCardBg", "FloatingPlayerNameColor" }
 local NATIVE = { GangsterCharacter_C = "Orange", GhostCharacter_C = "Pink", MachoCharacter_C = "Purple", YukiCharacter_C = "Blue" }
 -- extra colours as hue in degrees (-1 = white), then the other characters' colours
-local PALETTE = { 0, 125, -1, 178, 58, "Orange", "Pink", "Purple", "Blue" }
+local PALETTE = { 0, 125, -1, 178, 52, "Orange", "Pink", "Purple", "Blue", 88 }
+-- Colours a player can pick on the character-select card with LB/RB (keyboard Q/E), in order:
+-- orange, yellow, lime, green, cyan, blue, purple, pink, red, white.
+local CHOICES = { "Orange", 52, 88, 125, 178, "Blue", "Purple", "Pink", 0, -1 }
+local picks = {} -- controller id -> picked colour (kept for the whole session)
 local colorSets = {} -- hue -> UPlayerColorSet
 local ourSets = {}   -- address -> true
 local statics = {}   -- cached engine objects (lookups by name are slow in this build)
@@ -153,8 +157,16 @@ local statics = {}   -- cached engine objects (lookups by name are slow in this 
 -- ~9 ms each here (UE4SS falls back to walking GUObjectArray), which would stutter the game.
 local characters = {}
 local gameState = nil
-NotifyOnNewObject("/Script/HyperJam.PlayerCharacter", function(o) characters[#characters + 1] = o end)
-NotifyOnNewObject("/Script/Engine.GameStateBase", function(o) gameState = o end)
+local fourMatch = false -- the running match has 4 teams
+local toPlace = {}      -- 4-team match: characters still to move to their team's corner
+NotifyOnNewObject("/Script/HyperJam.PlayerCharacter", function(o)
+    characters[#characters + 1] = o
+    if fourMatch then toPlace[#toPlace + 1] = { ch = o, tries = 0 } end
+end)
+NotifyOnNewObject("/Script/Engine.GameStateBase", function(o)
+    gameState = o
+    pcall(function() if o:GetClass():GetFName():ToString() == "BP_MenuGameState_C" then fourMatch = false; toPlace = {} end end)
+end)
 
 local function liveCharacters()
     local out = {}
@@ -238,14 +250,31 @@ local function hueOf(color)
     return (rgb2hsv(c.R, c.G, c.B))
 end
 
--- list: { {order=, key=<character class name>, ...} } -> sets e.color for every entry
+local function controllerId(pc)
+    if not valid(pc) then return nil end
+    if not valid(statics.gps) then statics.gps = StaticFindObject("/Script/Engine.Default__GameplayStatics") end
+    local ok, id = pcall(function() return statics.gps:GetPlayerControllerID(pc) end)
+    if ok and type(id) == "number" and id >= 0 then return id end
+    return nil
+end
+
+local function pickFor(pc)
+    local id = controllerId(pc)
+    if id == nil then return nil end
+    return picks[id]
+end
+
+-- list: { {order=, key=<character class name>, pick=<colour or nil>} } -> sets e.color for every entry
 local function assignColors(list)
     table.sort(list, function(a, b) return a.order < b.order end)
     local used = {}
+    for _, e in ipairs(list) do -- picked colours first
+        e.color = nil
+        if e.pick ~= nil and not used[e.pick] then used[e.pick] = true; e.color = e.pick end
+    end
     for _, e in ipairs(list) do
         local n = NATIVE[e.key]
-        e.color = nil
-        if n and not used[n] then used[n] = true; e.color = n end
+        if e.color == nil and n and not used[n] then used[n] = true; e.color = n end
     end
     for _, e in ipairs(list) do
         if e.color == nil then
@@ -312,8 +341,10 @@ local function tintCard(card, hue)
     end
 end
 
+local shownColor = {} -- character-select column index -> colour shown on its card
 local function colorCards(cs)
     local list = {}
+    shownColor = {}
     cs.columnControllers:ForEach(function(_, e)
         local col = e:get()
         if not valid(col) then return end
@@ -324,13 +355,15 @@ local function colorCards(cs)
         col:getCurrentCharacterClass(cc)
         local cls = cc.CharacterClass
         if valid(col.PlayerState) and cls and cls:IsValid() then
-            list[#list + 1] = { order = col.ColumnIndex, key = cls:GetFName():ToString(), card = card }
+            list[#list + 1] = { order = col.ColumnIndex, key = cls:GetFName():ToString(), card = card,
+                pick = pickFor(col.PlayerController) }
         else
             tintCard(card, nil)
         end
     end)
     assignColors(list)
     for _, e in ipairs(list) do
+        shownColor[e.order] = e.color
         if e.color == NATIVE[e.key] then tintCard(e.card, nil) else tintCard(e.card, hueOf(e.color)) end
     end
 end
@@ -402,8 +435,10 @@ local function applyColors()
                 local order = slot * 1000 + (ps.PlayerId % 1000)
                 local own = valid(ch.colorSetClass) and ch.colorSetClass:GetCDO() or nil
                 local e = players[a]
-                if not e or e.key ~= key or e.order ~= order then
-                    players[a] = { ps = ps, key = key, order = order, own = own }
+                local pick = nil
+                pcall(function() pick = pickFor(ps:GetOwner()) end)
+                if not e or e.key ~= key or e.order ~= order or e.pick ~= pick then
+                    players[a] = { ps = ps, key = key, order = order, own = own, pick = pick }
                     changed = true
                 end
             end
@@ -762,6 +797,364 @@ local function layoutTeamSelect()
     end
 end
 
+-- ---------------------------------------------------------------- player input (menus)
+-- Buttons are read straight from each player's controller (polled every 40 ms, so a press
+-- is seen once even if the game uses the same button).
+local keyStructs = {}
+local function keyDown(pc, names)
+    for _, n in ipairs(names) do
+        local k = keyStructs[n]
+        if not k then k = { KeyName = FName(n) }; keyStructs[n] = k end
+        local ok, d = pcall(function() return pc:IsInputKeyDown(k) end)
+        if ok and d then return true end
+    end
+    return false
+end
+local held = {}
+local function pressed(pc, action, names)
+    local id = tostring(pc:GetAddress()) .. action
+    local d = keyDown(pc, names)
+    local was = held[id]
+    held[id] = d
+    return d and not was
+end
+local K_PREV = { "Gamepad_LeftShoulder", "Q" }
+local K_NEXT = { "Gamepad_RightShoulder", "E" }
+local K_UP = { "Gamepad_DPad_Up", "Gamepad_LeftStick_Up", "Up", "W" }
+local K_DOWN = { "Gamepad_DPad_Down", "Gamepad_LeftStick_Down", "Down", "S" }
+local K_TEAMS = { "Gamepad_RightTriggerAxis", "Gamepad_RightTrigger", "T" }
+local K_SHUFFLE = { "Gamepad_FaceButton_Left", "R" }
+
+-- Colour picker on the character-select cards: step to the next colour no other card shows.
+local function stepPick(col, dir)
+    local id = controllerId(col.PlayerController)
+    if id == nil then return false end
+    local idx = col.ColumnIndex
+    local taken = {}
+    for i, c in pairs(shownColor) do if i ~= idx then taken[c] = true end end
+    local start = 0
+    for i, c in ipairs(CHOICES) do if c == shownColor[idx] then start = i end end
+    if start == 0 then start = dir > 0 and #CHOICES or 1 end
+    for k = 1, #CHOICES do
+        local c = CHOICES[(start - 1 + dir * k) % #CHOICES + 1]
+        if not taken[c] then
+            picks[id] = c
+            return true
+        end
+    end
+    return false
+end
+
+-- A short hint after a screen's subtitle ("Local multiplayer  •  LB/RB: colour"), in Arabic when
+-- the subtitle is Arabic. The game may set the subtitle again at any time, so it is re-checked.
+local hintState = {} -- subtitle widget address -> text we left in it
+local function setHint(summary, ar, en)
+    if not valid(summary) then return end
+    local lb = summary.WidgetTree.RootWidget:GetChildAt(0):GetChildAt(0):GetChildAt(0)
+    if not valid(lb) then return end
+    local key = summary:GetAddress()
+    local t = lb:GetText():ToString()
+    local st = hintState[key]
+    if st and st.left == t and st.ar == ar then return end
+    local base = (st and st.left == t) and st.base or t
+    local hint = base:find("[\216-\219]") and ar or en
+    lb:SetText(FText(base .. "   |   " .. hint))
+    hintState[key] = { base = base, ar = ar, left = lb:GetText():ToString() }
+end
+
+local function pickerTick(cs)
+    local w = cs.selectionWidget
+    if not (valid(w) and w:IsVisible()) then return end
+    pcall(setHint, w.gameTypeSummary, "LB/RB: تغيير اللون", "LB/RB: change colour")
+    local changed = false
+    cs.columnControllers:ForEach(function(_, e)
+        local col = e:get()
+        if not (valid(col) and valid(col.PlayerState) and valid(col.PlayerController)) then return end
+        local pc = col.PlayerController
+        if pressed(pc, "next", K_NEXT) then changed = stepPick(col, 1) or changed end
+        if pressed(pc, "prev", K_PREV) then changed = stepPick(col, -1) or changed end
+    end)
+    if changed then colorCards(cs) end
+end
+
+-- ---------------------------------------------------------------- 4 teams (2v2v2v2)
+-- The team-select screen has two rows (teams). RT (keyboard T) switches it to four rows:
+-- every player moves between the 4 teams with up/down, X (keyboard R) shuffles. The engine
+-- supports any number of teams; the match game mode is told to use 4.
+local four = { on = false, team = {}, labels = {}, applied = false }
+local TEAM_ROW = { -0.25, 0.25, 0.75, 1.25 } -- track position (0 = top row, 1 = bottom row)
+
+local function teamColors4(gs)
+    local all = {}
+    pcall(function() gs.AllTeamColors:ForEach(function(_, e) all[#all + 1] = e:get() end) end)
+    return all
+end
+
+local function teamName(cls)
+    if not valid(statics.teamInfo) then statics.teamInfo = StaticFindObject("/Script/HyperJam.Default__TeamInfo") end
+    local ok, t = pcall(function() return statics.teamInfo:GenerateTeamNameForColor(cls):ToString() end)
+    return ok and t or ""
+end
+
+local function label(sc, k)
+    local tb = four.labels[k]
+    if valid(tb) then return tb end
+    local cls = StaticFindObject("/Script/UMG.TextBlock")
+    tb = StaticConstructObject(cls, sc.WidgetTree)
+    if not valid(tb) then return nil end
+    local slot = sc.SeparatorBounds2:AddChildToCanvas(tb)
+    tb:SetFont(sc.TopTeamName.Font)
+    slot:SetAutoSize(true)
+    slot:SetAlignment({ X = 1, Y = 1 })
+    slot:SetAnchors({ Minimum = { X = 1, Y = (k - 1) / 4 }, Maximum = { X = 1, Y = (k - 1) / 4 } })
+    slot:SetOffsets({ Left = -15, Top = 4, Right = 100, Bottom = 30 })
+    four.labels[k] = tb
+    return tb
+end
+
+local function activeTracks(sc)
+    local list = {}
+    local tc = sc.TracksContainer
+    for i = 0, tc:GetChildrenCount() - 1 do
+        local t = tc:GetChildAt(i)
+        if valid(t) and valid(t.PlayerState) and not t.isBot then list[#list + 1] = t end
+    end
+    return list
+end
+
+local function shuffleFour(tracks)
+    local order = {}
+    for i = 1, #tracks do order[i] = i end
+    for i = #order, 2, -1 do local j = math.random(i); order[i], order[j] = order[j], order[i] end
+    for k, i in ipairs(order) do
+        four.team[tracks[i].PlayerState:GetAddress()] = (k - 1) % 4
+    end
+end
+
+local function setBandsVisible(sc, vis)
+    local v = vis and 4 or 1 -- SelfHitTestInvisible / Collapsed
+    for _, n in ipairs({ "TopTeamBg", "BottomTeamBg", "TopTeamEmptyWarning", "BottomTeamEmptyWarning" }) do
+        pcall(function() sc[n]:SetVisibility(v) end)
+    end
+    pcall(function() sc.TopTeamNameButton:SetVisibility(vis and 0 or 1) end)
+    pcall(function() sc.BottomTeamNameButton:SetVisibility(vis and 0 or 1) end)
+end
+
+local function leaveFour(sc, gs)
+    four.applied = false
+    for _, tb in pairs(four.labels) do if valid(tb) then tb:SetVisibility(1) end end
+    if valid(sc) then
+        setBandsVisible(sc, true)
+        for _, t in ipairs(activeTracks(sc)) do
+            local ps = t.PlayerState
+            if ps.TeamIndex > 1 then ps.TeamIndex = ps.TeamIndex % 2 end
+            t.topColor, t.bottomColor = sc.topTeamColor, sc.bottomTeamColor
+            t.TeamSelectCard:SetRenderScale({ X = 1, Y = 1 })
+            pcall(function() t:SetPosition(ps.TeamIndex == 0, true) end)
+        end
+        pcall(function() sc:RenderTeamNames() end)
+    end
+    if valid(gs) then pcall(function() gs:ResetTeamColorsToDefault() end) end
+end
+
+local function fourTick(sc)
+    local gs = gameState
+    if not (valid(gs) and gs:GetClass():GetFName():ToString() == "BP_MenuGameState_C") then return end
+    if four.scene ~= sc:GetAddress() then four.scene = sc:GetAddress(); four.labels = {}; four.applied = false end
+    local tracks = activeTracks(sc)
+    local toggle, shuffle = false, false
+    local moves = {}
+    for i, t in ipairs(tracks) do
+        local pc = t.PlayerController
+        if valid(pc) then
+            if pressed(pc, "teams", K_TEAMS) then toggle = true end
+            if pressed(pc, "shuffle", K_SHUFFLE) then shuffle = true end
+            if pressed(pc, "up", K_UP) then moves[i] = -1 elseif pressed(pc, "down", K_DOWN) then moves[i] = 1 end
+        end
+    end
+    if toggle then
+        four.on = not four.on
+        if four.on then
+            four.team = {}
+            for k, t in ipairs(tracks) do four.team[t.PlayerState:GetAddress()] = math.floor((k - 1) * 4 / #tracks) end
+        end
+        log(four.on and "4 teams on" or "4 teams off")
+    end
+    pcall(setHint, sc.gameTypeSummary, four.on and "RT: فريقان" or "RT: 4 فرق",
+        four.on and "RT: 2 teams" or "RT: 4 teams")
+    if not four.on then
+        if four.applied then leaveFour(sc, gs) end
+        return
+    end
+    local colors = teamColors4(gs)
+    if #colors < 4 then return end
+    if gs.CurrentTeamColors:GetArrayNum() ~= 4 then gs:SetTeamColors(colors) end
+    if shuffle then shuffleFour(tracks) end
+    setBandsVisible(sc, false)
+    for i, t in ipairs(tracks) do
+        local ps = t.PlayerState
+        local a = ps:GetAddress()
+        local team = four.team[a]
+        if team == nil then team = (ps.TeamIndex <= 3) and ps.TeamIndex or 0 end
+        if moves[i] then team = math.max(0, math.min(3, team + moves[i])) end
+        four.team[a] = team
+        if ps.TeamIndex ~= team then ps.TeamIndex = team end
+        local y = TEAM_ROW[team + 1]
+        if t.desiredPositionY ~= y then t.desiredPositionY = y end
+        t.isTop = team == 0
+        local c = colors[team + 1]
+        if not (valid(t.topColor) and t.topColor:GetAddress() == c:GetAddress()) then t.topColor = c end
+        if not (valid(t.bottomColor) and t.bottomColor:GetAddress() == c:GetAddress()) then t.bottomColor = c end
+        local rs = t.TeamSelectCard.RenderTransform.Scale
+        if math.abs(rs.X - 0.8) > 0.01 then t.TeamSelectCard:SetRenderScale({ X = 0.8, Y = 0.8 }) end
+    end
+    for k = 1, 4 do
+        local tb = label(sc, k)
+        if valid(tb) then
+            local name = teamName(colors[k])
+            if tb:GetText():ToString() ~= name then
+                tb:SetText(FText(name))
+                local m = colors[k]:GetCDO().LightTextColor
+                tb:SetColorAndOpacity({ SpecifiedColor = { R = m.R, G = m.G, B = m.B, A = 1 }, ColorUseRule = 0 })
+            end
+            if tb:GetVisibility() ~= 4 then tb:SetVisibility(4) end
+        end
+    end
+    four.applied = true
+end
+
+local function visibleTeamScene()
+    for i = #teamScenes, 1, -1 do
+        local w = teamScenes[i]
+        if valid(w) and w:IsVisible() then return w end
+    end
+    return nil
+end
+
+-- Match: a team game started from the 4-team screen gets 4 teams (set before the mode starts).
+local corners = nil
+NotifyOnNewObject("/Script/HyperJam.MatchGameMode", function(gm)
+    fourMatch = false
+    toPlace = {}
+    corners = nil
+    if not four.on then return end
+    pcall(function()
+        if gm.bIsTeamGame ~= 0 and gm.bIsTeamGame ~= false then
+            gm.NumTeams = 4
+            fourMatch = true
+            log("match started with 4 teams")
+        end
+    end)
+end)
+
+-- The arenas only have spawn points for 2 teams (left and right). In a 4-team match every team
+-- starts in its own corner instead: the free-for-all spawn points, one per corner.
+local function cornerSpots()
+    if corners then return corners end
+    local pts = {}
+    for _, s in ipairs(FindAllOf("PlayerStart") or {}) do
+        if valid(s) and s:GetClass():GetFName():ToString() == "PlayerStart" then
+            local l = s:K2_GetActorLocation()
+            pts[#pts + 1] = { X = l.X, Y = l.Y, Z = l.Z }
+        end
+    end
+    if #pts < 4 then return nil end
+    local function best(fx, fy)
+        local b, bv
+        for _, p in ipairs(pts) do
+            local v = p.X * fx + p.Y * fy
+            if not bv or v > bv then b, bv = p, v end
+        end
+        return b
+    end
+    -- teams 1 and 2 keep their side (left / right), teams 3 and 4 take the other two corners
+    corners = { best(-1, -1), best(1, 1), best(1, -1), best(-1, 1) }
+    return corners
+end
+
+local placedCount, lastPlaced = {}, 0
+local function placeFourTeams()
+    if #toPlace == 0 then return end
+    local spots = cornerSpots()
+    if not spots then toPlace = {} return end
+    if os.clock() - lastPlaced > 3 then placedCount = {} end
+    for i = #toPlace, 1, -1 do
+        local e = toPlace[i]
+        local ch = e.ch
+        e.tries = e.tries + 1
+        local ps = valid(ch) and ch.PlayerState or nil
+        if not valid(ch) or e.tries > 75 then
+            table.remove(toPlace, i)
+        elseif valid(ps) then
+            local t = ps.TeamIndex
+            local p = spots[t + 1]
+            if p then
+                local k = placedCount[t] or 0
+                placedCount[t] = k + 1
+                -- teammates line up from the corner towards the middle
+                local len = math.sqrt(p.X * p.X + p.Y * p.Y)
+                local dx, dy = 0, 0
+                if len > 1 then dx, dy = -p.X / len, -p.Y / len end
+                ch:K2_SetActorLocation({ X = p.X + dx * k * 110, Y = p.Y + dy * k * 110, Z = p.Z }, false, {}, true)
+                ch:K2_SetActorRotation({ Pitch = 0, Yaw = math.deg(math.atan(dy, dx)), Roll = 0 }, true)
+                lastPlaced = os.clock()
+            end
+            table.remove(toPlace, i)
+        end
+    end
+end
+
+-- the small score bar at the bottom only has room for 2 teams: hidden in 4-team matches (the
+-- round scoreboard shows all 4)
+-- round scoreboard: with 4 teams each team block (name + 2 players) is taller than the space
+-- the board gives it, so the blocks are shrunk to fit
+local teamColumns = {}
+NotifyOnNewObject("/Game/Core/Scoreboard/ScoreboardColumns/Teams/ScoreboardTeamColumnWidget.ScoreboardTeamColumnWidget_C",
+    function(o) teamColumns[#teamColumns + 1] = o end)
+local function fitTeamColumns()
+    local live = {}
+    for i = #teamColumns, 1, -1 do
+        local w = teamColumns[i]
+        if not valid(w) then table.remove(teamColumns, i) elseif w:IsVisible() then live[#live + 1] = w end
+    end
+    if #live <= 2 then return end
+    for _, w in ipairs(live) do
+        if math.abs(w.RenderTransform.Scale.Y - 0.8) > 0.001 then
+            w:SetRenderTransformPivot({ X = 0, Y = 0 })
+            w:SetRenderScale({ X = 0.8, Y = 0.8 })
+        end
+    end
+end
+
+local miniScores = {}
+NotifyOnNewObject("/Game/Core/Modes/Elimination/UI/MiniTeamScores.MiniTeamScores_C", function(o) miniScores[#miniScores + 1] = o end)
+local function hideMiniScores()
+    for i = #miniScores, 1, -1 do
+        local w = miniScores[i]
+        if not valid(w) then table.remove(miniScores, i)
+        elseif w:GetVisibility() ~= 1 then w:SetVisibility(1) end
+    end
+end
+
+local fastCount = 0
+local function fastTick()
+    if valid(selection) then
+        local ok, err = pcall(pickerTick, selection)
+        if not ok and not reportedCards then reportedCards = true log("colour picker error: " .. tostring(err)) end
+    end
+    local sc = visibleTeamScene()
+    if sc then
+        local ok, err = pcall(fourTick, sc)
+        if not ok and not reported then reported = true log("4 teams error: " .. tostring(err)) end
+    end
+    if fourMatch then
+        local ok, err = pcall(placeFourTeams)
+        if not ok and not reported then reported = true log("4 teams spawn error: " .. tostring(err)) end
+        if #miniScores > 0 then pcall(hideMiniScores) end
+    end
+    if #teamColumns > 0 and fastCount % 5 == 0 then pcall(fitTeamColumns) end
+end
+
 
 -- Scale the arena's resources with the number of players (vanilla values are tuned for 4):
 --  * weapons: the spawn-delay curve (weapons already in play -> delay) is stretched by N/4,
@@ -835,8 +1228,11 @@ end
 
 local colorTick = 0
 
-LoopAsync(200, function()
+LoopAsync(40, function()
     ExecuteInGameThread(function()
+        fastTick()
+        fastCount = fastCount + 1
+        if fastCount % 5 ~= 0 then return end
         colorTick = colorTick + 1
         if colorTick % 3 == 0 then
             local ok, err = pcall(applyColors)
