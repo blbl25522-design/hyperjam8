@@ -111,6 +111,7 @@ local function layoutRow(cc, origSpacing, width, fill)
 end
 
 local statsScreens = {}
+local statsColorizer = nil -- set further down, once the colour helpers exist
 NotifyOnNewObject("/Game/Core/MatchEnd/StatsScreen/MatchStatsSceneWidget.MatchStatsSceneWidget_C", function(obj)
     statsScreens[#statsScreens + 1] = obj
 end)
@@ -125,7 +126,9 @@ local function layoutStats()
             if not (ok and valid(cc)) then
                 cc = w.WidgetTree.RootWidget:GetChildAt(1):GetChildAt(0):GetChildAt(0)
             end
-            layoutRow(cc, 0.1775, 0.94)
+            -- smaller than the spacing so neighbouring cards don't overlap
+            layoutRow(cc, 0.1775, 0.95, 0.88)
+            if statsColorizer then pcall(statsColorizer, w) end
         end
     end
 end
@@ -221,11 +224,13 @@ local function nativeSet(name)
 end
 
 local function setFor(color)
+    if color == nil then return nil end
     if type(color) == "string" then return nativeSet(color) end
     return getColorSet(color)
 end
 
 local function hueOf(color)
+    if color == nil then return nil end
     if type(color) == "number" then return color end
     local s = nativeSet(color)
     if not valid(s) then return nil end
@@ -333,8 +338,23 @@ end
 local assignedSet = {} -- character address -> colour set address we set
 local psColor = {}     -- player state address -> colour set of that player (FFA only)
 local players = {}     -- player state address -> { ps, key, order, own, color }
+-- Our extra colour sets are not referenced by anything the engine tracks once the characters
+-- are gone (scoreboard, perk screen, between rounds), so garbage collection deletes them:
+-- rebuild any that are gone, every tick.
+local function refreshColors(all)
+    for a, e in pairs(players) do
+        if all or not valid(psColor[a]) then
+            if not valid(e.ps) then players[a] = nil; psColor[a] = nil else
+                local want = (e.color == NATIVE[e.key] and valid(e.own)) and e.own or setFor(e.color)
+                psColor[a] = valid(want) and want or nil
+            end
+        end
+    end
+end
+
 local function applyColors()
     local chars = liveCharacters()
+    refreshColors(false)
     if #chars < 2 then return end
     -- team modes colour by team: if two players share a team index, leave colours to the game
     local teams, teamMode = {}, false
@@ -389,18 +409,23 @@ local function applyColors()
             end
         end
     end
+    -- forget players no longer in the game (after a rematch the old match's player states
+    -- linger for a while next to the new ones)
+    local inGame = nil
+    if valid(gameState) then
+        inGame = {}
+        pcall(function() gameState.PlayerArray:ForEach(function(_, e) local p = e:get(); if valid(p) then inGame[p:GetAddress()] = true end end) end)
+        if next(inGame) == nil then inGame = nil end
+    end
     for a, e in pairs(players) do
-        if not valid(e.ps) then players[a] = nil; psColor[a] = nil; changed = true end
+        if not valid(e.ps) or (inGame and not inGame[a]) then players[a] = nil; psColor[a] = nil; changed = true end
     end
     if changed then
         local list = {}
         for _, e in pairs(players) do list[#list + 1] = e end
         assignColors(list)
-        for a, e in pairs(players) do
-            local want = (e.color == NATIVE[e.key] and valid(e.own)) and e.own or setFor(e.color)
-            psColor[a] = valid(want) and want or nil
-        end
     end
+    refreshColors(changed)
     for _, ch in ipairs(chars) do
         local ps = valid(ch) and ch.PlayerState or nil
         local want = valid(ps) and psColor[ps:GetAddress()] or nil
@@ -475,6 +500,19 @@ local function colorPerkTitles()
     for i = #perkScreens, 1, -1 do
         local w = perkScreens[i]
         if not valid(w) then table.remove(perkScreens, i) else
+            -- The upcoming players' names sit in a fixed 185-wide box anchored off the right edge,
+            -- sized for English names; longer (Arabic) names ran off the screen. Widen the box
+            -- leftwards to the text's width.
+            w.playerNameWidgets:ForEach(function(_, e)
+                local nw = e:get()
+                if not (valid(nw) and valid(nw.AnimateContainer) and valid(nw.BakedTextWidget)) then return end
+                local sl = nw.AnimateContainer.Slot
+                local o, a = sl.LayoutData.Offsets, sl.LayoutData.Anchors
+                local want = nw.BakedTextWidget:GetDesiredSize().X + 24
+                if a.Minimum.X > 0.5 and o.Right < want then
+                    sl:SetOffsets({ Left = o.Left - (want - o.Right), Top = o.Top, Right = want, Bottom = o.Bottom })
+                end
+            end)
             local m = w.manager
             if valid(m) then
                 local names = w.playerNameWidgets
@@ -491,8 +529,157 @@ local function colorPerkTitles()
                         nw.titleGlowColor = { R = glow.R, G = glow.G, B = glow.B, A = nw.titleGlowColor.A }
                         if valid(nw.BakedTextWidget) then nw.BakedTextWidget:SetColor(nw.titleColor, nw.titleGlowColor) end
                     end
+                    -- the line under the name
+                    local u = valid(nw.Underline) and nw.Underline.Brush.ResourceObject or nil
+                    if valid(u) and u:GetClass():GetFName():ToString() == "MaterialInstanceDynamic" then
+                        local key = FName("Color")
+                        local c = u:K2_GetVectorParameterValue(key)
+                        if math.abs(c.R - main.R) + math.abs(c.G - main.G) + math.abs(c.B - main.B) > 0.004 then
+                            u:SetVectorParameterValue(key, { R = main.R, G = main.G, B = main.B, A = c.A })
+                        end
+                    end
                 end)
             end
+        end
+    end
+end
+
+-- Airstrikes (dead players): the aiming reticle, the incoming-strike circle and the lightning
+-- explosion are coloured from the player state's own colour (MainColor). Give them the
+-- player's colour. Players on their character's own colour are left alone.
+local function hueForPs(ps)
+    if not valid(ps) then return nil end
+    local e = players[ps:GetAddress()]
+    if not e or e.color == nil or e.color == NATIVE[e.key] then return nil end
+    return hueOf(e.color)
+end
+
+local function extraColorOf(ps)
+    if not valid(ps) then return nil end
+    local e = players[ps:GetAddress()]
+    if not e or e.color == nil or e.color == NATIVE[e.key] then return nil end
+    local cs = psColor[ps:GetAddress()]
+    if not valid(cs) then return nil end
+    local c = cs.MainColor
+    return { R = c.R, G = c.G, B = c.B, A = 1 }
+end
+
+local reticles = {}
+NotifyOnNewObject("/Game/Player/Airstrike/Reticule/AirstrikeReticuleWidget.AirstrikeReticuleWidget_C",
+    function(o) reticles[#reticles + 1] = o end)
+
+local function colorReticles()
+    for i = #reticles, 1, -1 do
+        local w = reticles[i]
+        if not valid(w) then table.remove(reticles, i) else
+            local c = extraColorOf(w.ownerPlayerState)
+            if c then
+                local b = w.ColorizedBorder
+                if valid(b) then
+                    local cur = b.ContentColorAndOpacity
+                    c.A = cur.A
+                    if not near(cur, c) then b:SetContentColorAndOpacity(c) end
+                end
+                local d = w.InnerDotColored
+                if valid(d) then
+                    local cur = d.BrushColor
+                    c.A = cur.A
+                    if not near(cur, c) then d:SetBrushColor(c) end
+                end
+            end
+        end
+    end
+end
+
+-- The circle and the explosion set their colour in BeginPlay, right after they are created:
+-- set ours a moment later, and again in case BeginPlay ran late.
+local function later(ms, fn)
+    ExecuteWithDelay(ms, function() ExecuteInGameThread(function() pcall(fn) end) end)
+end
+
+NotifyOnNewObject("/Game/Player/Airstrike/BP_IncomingAirstrikeIndicator.BP_IncomingAirstrikeIndicator_C", function(o)
+    local function paint()
+        if not valid(o) then return end
+        local pawn = o:GetInstigator()
+        if not valid(pawn) then pawn = o:GetOwner() end
+        local c = valid(pawn) and extraColorOf(pawn.PlayerState) or nil
+        if not c then return end
+        local m = o.circle:GetMaterial(0)
+        if not valid(m) or m:GetClass():GetFName():ToString() ~= "MaterialInstanceDynamic" then return end
+        m:SetVectorParameterValue(FName("Colour"), c)
+    end
+    later(30, paint); later(150, paint)
+end)
+
+NotifyOnNewObject("/Game/Player/Airstrike/AirstrikeExplosion.AirstrikeExplosion_C", function(o)
+    local function paint()
+        if not valid(o) then return end
+        local c = extraColorOf(o.instigatorPlayerState)
+        local psys = o.ParticleSystem
+        if c and valid(psys) then psys:SetColorParameter(FName("Color"), c) end
+    end
+    later(10, paint); later(60, paint); later(200, paint)
+end)
+
+-- Match-end stats cards: the frame, the backdrop and every coloured label are tinted once with
+-- the player state's own colour. Shift every saturated tint on the card to the player's hue
+-- (white and grey parts stay as they are).
+local function hueDiff(a, b)
+    local d = math.abs(a - b) % 360
+    return d > 180 and 360 - d or d
+end
+
+local function needsHue(c, hue)
+    local h, s = rgb2hsv(c.R, c.G, c.B)
+    if s < 0.2 then return false end -- white/grey (and our white, once applied)
+    return hue < 0 or hueDiff(h, hue) > 3
+end
+
+local function recolorTree(x, hue, depth)
+    if depth > 14 or not valid(x) then return end
+    local cn = x:GetClass():GetFName():ToString()
+    if cn == "TextBlock" then
+        local c = x.ColorAndOpacity.SpecifiedColor
+        if needsHue(c, hue) then x:SetColorAndOpacity({ SpecifiedColor = recolor(c, hue), ColorUseRule = 0 }) end
+    elseif cn == "Image" then
+        local c = x.ColorAndOpacity
+        if needsHue(c, hue) then x:SetColorAndOpacity(recolor(c, hue)) end
+        local t = x.Brush.TintColor.SpecifiedColor
+        if needsHue(t, hue) then x:SetBrushTintColor({ SpecifiedColor = recolor(t, hue), ColorUseRule = 0 }) end
+    elseif cn == "Border" then
+        local c = x.BrushColor
+        if needsHue(c, hue) then x:SetBrushColor(recolor(c, hue)) end
+        local cc = x.ContentColorAndOpacity
+        if needsHue(cc, hue) then x:SetContentColorAndOpacity(recolor(cc, hue)) end
+    end
+    local n = 0
+    pcall(function() n = x:GetChildrenCount() end)
+    for i = 0, n - 1 do recolorTree(x:GetChildAt(i), hue, depth + 1) end
+    if n == 0 then
+        pcall(function() local wt = x.WidgetTree; if valid(wt) then recolorTree(wt.RootWidget, hue, depth + 1) end end)
+    end
+end
+
+local function colorStatsCard(card)
+    local hue = hueForPs(card.Player)
+    if hue == nil then return end
+    local m = card.strokeMaterial
+    if valid(m) then
+        local key = FName("Color")
+        local c = m:K2_GetVectorParameterValue(key)
+        if needsHue(c, hue) then m:SetVectorParameterValue(key, recolor(c, hue)) end
+    end
+    recolorTree(card.WidgetTree.RootWidget, hue, 0)
+end
+
+statsColorizer = function(w)
+    local ok, cc = pcall(function() return w.ColumnsContainer end)
+    if not (ok and valid(cc)) then cc = w.WidgetTree.RootWidget:GetChildAt(1):GetChildAt(0):GetChildAt(0) end
+    if not valid(cc) then return end
+    for i = 0, cc:GetChildrenCount() - 1 do
+        local card = cc:GetChildAt(i)
+        if valid(card) and card:GetClass():GetFName():ToString() == "StatsPlayerColumnWidget_C" then
+            pcall(colorStatsCard, card)
         end
     end
 end
@@ -667,9 +854,13 @@ LoopAsync(200, function()
             local ok, err = pcall(colorScoreboard)
             if not ok and not reportedCards then reportedCards = true log("scoreboard colour error: " .. tostring(err)) end
         end
-        if #perkScreens > 0 and next(psColor) ~= nil then
+        if #perkScreens > 0 then
             local ok, err = pcall(colorPerkTitles)
             if not ok and not reportedCards then reportedCards = true log("perk title colour error: " .. tostring(err)) end
+        end
+        if #reticles > 0 and next(psColor) ~= nil then
+            local ok, err = pcall(colorReticles)
+            if not ok and not reportedCards then reportedCards = true log("airstrike colour error: " .. tostring(err)) end
         end
         if #teamScenes > 0 then
             local ok, err = pcall(layoutTeamSelect)
