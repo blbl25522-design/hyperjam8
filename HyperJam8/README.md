@@ -4,7 +4,7 @@ Two separate, independent mods for **Hyper Jam** (Steam, PC):
 
 | Mod | What it does | Download |
 |---|---|---|
-| **HyperJam8** | 8 local players instead of 4 (controllers + keyboard), more loot and a bigger sudden-death ring when more than 4 play | `HyperJam8-v1.4.1.zip` (Releases) |
+| **HyperJam8** | 8 local players instead of 4 (controllers + keyboard), more loot and a bigger sudden-death ring when more than 4 play | `HyperJam8-v1.4.2.zip` (Releases) |
 | **HyperJamArabic** | Full Arabic translation: menus, modes, rules, perks, settings, headings | `HyperJamArabic-v1.0.0.zip` (Releases) |
 
 Install one or both, in any order. Each has its own `install.bat` / `uninstall.bat`.
@@ -49,6 +49,7 @@ Install one or both, in any order. Each has its own `install.bat` / `uninstall.b
 - من الإصدار 1.3.0: الألوان تبقى ثابتة في كل الجولات وعند إعادة المباراة، وليزر الضربة الجوية للاعب الميت وعلامته وانفجاره بلون اللاعب، وخط اسم اللاعب في شاشة القدرات بلونه، واسم اللاعب التالي لا يخرج من إطاره، وبطاقات نهاية المباراة لا تتداخل وكل بطاقة بلون لاعبها.
 - من الإصدار 1.4.0: كل لاعب يختار لونه في شاشة اختيار اللاعبين بـ LB/RB (أو Q/E بالكيبورد) ولا يتكرر لون. وفي شاشة اختيار الفرق (الإقصاء والإسقاط) اضغط RT (أو T) لـ 4 فرق 2ضد2ضد2ضد2: انتقل بين الفرق بالأعلى/الأسفل، وX للتوزيع العشوائي، وRT مرة ثانية يرجع لفريقين. كل فريق يبدأ في زاوية من الساحة.
 - من الإصدار 1.4.1: الألوان صارت 8 ألوان مختلفة بوضوح: برتقالي، أصفر، أخضر، أزرق، بنفسجي، وردي فاتح، أحمر، أبيض. حذفنا الليموني والسماوي، والوردي الغامق صار وردي فاتح عشان ما يشبه الأحمر والبنفسجي.
+- من الإصدار 1.4.2: بطاقات القدرات بين الجولات تظهر كلها داخل الشاشة (اللعبة تعرض بطاقة لكل لاعب، ومع 8 لاعبين كانت تطلع برا الشاشة).
 
 ### كيف يزيد اللوت والمساحة مع عدد اللاعبين (أكثر من 4)
 - **الأسلحة**: منحنى سرعة ظهور الأسلحة يتمدد بنسبة عدد اللاعبين ÷ 4، فيبقى عدد أكبر من الأسلحة في الساحة.
@@ -96,6 +97,8 @@ The arenas themselves are fixed 3D levels and are not resized.
 **v1.4.0.** Colour picker: on the character select screen each player cycles their colour with LB/RB (Q/E on keyboard); colours already taken are skipped. Four teams: on the team select screen (Elimination and Takedown) press RT (T on keyboard) to switch to 4 teams (2v2v2v2). Move between teams with up/down, X shuffles, RT again goes back to 2 teams. Each team starts in its own corner; the round scoreboard is scaled to fit 4 teams and the small 2-team score bar is hidden.
 
 **v1.4.1.** Clearer colours: the picker now has 8 colours that are easy to tell apart (orange, yellow, green, blue, purple, light pink, red, white). Lime and cyan are gone, and the Ghost's magenta is replaced by light pink so it no longer looks like red or purple.
+
+**v1.4.2.** The perk cards between rounds now fit on screen. The game shows one card per player and spaces them for 4 players, so with 8 players the row ran off both sides; the row is now scaled to fit.
 
 ### HyperJamArabic notes
 - **No game files are distributed.** The installer builds `HyperJam-WindowsNoEditor_AR_P.pak` on your PC from your own game's English localization and heading textures. It replaces them with the Arabic translation (`data/ar.tsv`), our own Arabic heading pictures (`data/heads`) and Noto Sans Arabic (SIL OFL).

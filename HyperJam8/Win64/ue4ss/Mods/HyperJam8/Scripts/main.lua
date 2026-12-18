@@ -549,10 +549,35 @@ local perkScreens = {}
 NotifyOnNewObject("/Game/Core/ItemSelection/ItemSelectionWidget.ItemSelectionWidget_C",
     function(o) perkScreens[#perkScreens + 1] = o end)
 
+-- The perk screen shows one card per player, spaced for 4 players: with 8 the row runs from
+-- -11% to 111% of the screen width. Scale the row (around the screen centre) to fit. A card is
+-- ~17% of the width on a 16:9 screen (measured), wider on narrower screens.
+local function fitPerkCards(w)
+    local canvas = w.ItemsCanvas
+    if not valid(canvas) then return end
+    local mn, mx = 9, -9
+    w.itemWidgets:ForEach(function(_, e)
+        local c = e:get()
+        if valid(c) and valid(c.Slot) then
+            local a = c.Slot.LayoutData.Anchors.Minimum.X
+            if a < mn then mn = a end
+            if a > mx then mx = a end
+        end
+    end)
+    if mx < mn then return end
+    if not valid(statics.wl) then statics.wl = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary") end
+    local aspect = 16 / 9
+    pcall(function() local v = statics.wl:GetViewportSize(w); if v.X > 0 and v.Y > 0 then aspect = v.X / v.Y end end)
+    local f = 0.17 * (16 / 9) / aspect
+    local sc = math.min(1, 0.96 / (mx - mn + f))
+    if math.abs(canvas.RenderTransform.Scale.X - sc) > 0.005 then canvas:SetRenderScale({ X = sc, Y = sc }) end
+end
+
 local function colorPerkTitles()
     for i = #perkScreens, 1, -1 do
         local w = perkScreens[i]
         if not valid(w) then table.remove(perkScreens, i) else
+            pcall(fitPerkCards, w)
             -- The upcoming players' names sit in a fixed 185-wide box anchored off the right edge,
             -- sized for English names; longer (Arabic) names ran off the screen. Widen the box
             -- leftwards to the text's width.
